@@ -1,0 +1,195 @@
+# Appium Mobile Test Framework
+
+A config-driven mobile test automation framework built with **Appium 3**, **Java 21**, **TestNG** and the **Page Object Model**. One setting (`PROFILE`) switches the same tests between an Android emulator, a real device, an iOS simulator and, later, cloud providers.
+
+The app under test is the [Sauce Labs My Demo App](https://github.com/saucelabs/my-demo-app-android).
+
+## Status
+
+| Area | State |
+|---|---|
+| Android emulator | Working |
+| Local Appium server start/stop from code | Working |
+| Config-driven capabilities (profiles) | Working |
+| Page Object Model (products, product details) | Working |
+| Android real device | Profile ready, needs `ANDROID_UDID` |
+| iOS simulator | Profile ready, not yet verified |
+| Cart flow (`CartPage`) | Planned |
+| BrowserStack / Sauce Labs | Planned |
+| GitHub Actions CI | Planned |
+| Reporting and screenshots on failure | Planned |
+
+## Tech stack
+
+- Java 21, Maven
+- Appium Java client 10.1.1, Appium server 3 (UiAutomator2 / XCUITest)
+- TestNG 7.10
+- dotenv-java for local settings
+- IntelliJ IDEA, GitHub Copilot, GitHub Actions (planned)
+
+## How it works
+
+```
+Test -> BaseTest -> DriverFactory -> CapabilitiesFactory -> ConfigReader -> config/<profile>.properties
+                 -> AppiumServerManager (local profiles only)
+```
+
+1. `ConfigReader` picks a profile and loads `config/<profile>.properties`.
+2. `CapabilitiesFactory` turns every `cap.*` line into an Appium capability (adds the `appium:` prefix, converts numbers and booleans, resolves the app path).
+3. `DriverFactory` creates an `AndroidDriver` or `IOSDriver` based on the `platform` value.
+4. `BaseTest` starts the local Appium server once per run (`@BeforeSuite`), creates the driver per class and quits it afterwards.
+5. Tests only talk to page objects, so they contain no locators, waits or device values.
+
+## Project structure
+
+```
+.
+├── pom.xml
+├── .env                    # local settings (not committed)
+├── .env.example            # template for .env
+├── apps/                   # app binaries (mda-2.3.0-27.apk)
+└── src
+    ├── main/resources/config/
+    │   ├── android-emulator.properties
+    │   ├── android-real.properties
+    │   └── ios-simulator.properties
+    └── test/java
+        ├── pages/          # BasePage, ProductsPage, ProductDetailsPage
+        ├── tests/          # BaseTest, android tests
+        └── utils/          # ConfigReader, CapabilitiesFactory, DriverFactory, AppiumServerManager
+```
+
+## Prerequisites
+
+- JDK 21
+- Maven 3.9+
+- Node.js 22 and Appium 3 (`npm install -g appium`)
+- Appium drivers: `appium driver install uiautomator2` (and `xcuitest` for iOS)
+- Android Studio with an emulator (Android 15 used here), `ANDROID_HOME` set
+- Xcode with a simulator (iOS profile only)
+
+## Setup
+
+1. Clone the repository.
+2. Put the app in `apps/` (the file name must match `cap.app` in the profile).
+3. Copy the environment template and edit it:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Find your local paths:
+
+   ```bash
+   which node
+   npm root -g      # APPIUM_MAIN_JS = <this path>/appium/index.js
+   ```
+
+### `.env` reference
+
+```
+PROFILE=android-emulator
+APPIUM_PORT=4723
+APPIUM_MAIN_JS=/opt/homebrew/lib/node_modules/appium/index.js
+NODE_PATH_BIN=/opt/homebrew/opt/node@22/bin/node
+ANDROID_UDID=
+```
+
+`APPIUM_MAIN_JS` and `NODE_PATH_BIN` are optional. If they are missing, the server manager falls back to auto-detection. This matters on macOS, where IntelliJ often does not inherit the terminal's `PATH`.
+
+## Running tests
+
+Start the emulator, then:
+
+```bash
+# uses PROFILE from .env
+mvn test
+
+# run one class
+mvn test -Dtest=AndroidTest
+
+# override the profile for a single run
+mvn test -Dprofile=ios-simulator
+
+# override a single capability
+mvn test -Dprofile=android-emulator -Dcap.platformVersion=14
+```
+
+In IntelliJ, use the green run arrow. It reads `PROFILE` from `.env`. Keep `-Dprofile=...` out of the run configuration's VM options unless you want it to override `.env`.
+
+### Profile priority
+
+The first match wins:
+
+1. `-Dprofile=...` (command line or IntelliJ VM options)
+2. `PROFILE` environment variable
+3. `PROFILE` in `.env`
+4. Default: `android-emulator`
+
+## Profiles
+
+A profile is a properties file in `src/main/resources/config/`.
+
+```properties
+platform=android
+execution.mode=local
+
+cap.platformName=Android
+cap.automationName=UiAutomator2
+cap.platformVersion=15
+cap.deviceName=emulator-5554
+cap.app=apps/mda-2.3.0-27.apk
+cap.appWaitActivity=*
+cap.autoGrantPermissions=true
+```
+
+- Every `cap.*` key becomes an Appium capability, so adding one never needs a Java change.
+- `${NAME}` placeholders are filled from environment variables or `.env`, which keeps device ids and cloud credentials out of the repository.
+- `execution.mode=local` starts Appium from code. `execution.mode=cloud` skips it and uses `server.url` from the profile.
+
+## Writing a test
+
+```java
+public class AndroidTest extends BaseTest {
+
+    @Test
+    public void openFirstProduct() {
+        ProductsPage products = new ProductsPage(driver);
+        Assert.assertTrue(products.isDisplayed(), "Products page not displayed");
+
+        ProductDetailsPage details = products.openFirstProduct();
+        Assert.assertTrue(details.isDisplayed(), "Product details page not displayed");
+    }
+}
+```
+
+Locators stay private inside page classes, and `BasePage` provides the explicit waits (`click`, `getText`, `isVisible`). If a locator breaks, it is fixed in one place.
+
+## Troubleshooting
+
+| Problem | Cause and fix |
+|---|---|
+| `SessionNotCreatedException: ... SplashActivity never started` | The splash screen hands off to another activity, so Appium's wait fails. Set `cap.appWaitActivity=*` in the profile. |
+| Appium fails to start from code on macOS | IntelliJ does not see your shell `PATH`. Set `APPIUM_MAIN_JS` and `NODE_PATH_BIN` in `.env`. |
+| `APPIUM_MAIN_JS` does not work with `/opt/homebrew/bin/appium` | That is a launcher symlink. Use `<npm root -g>/appium/index.js`. |
+| `NullPointerException: driver is null` | A test class declares its own `driver` field or `@BeforeClass` method, hiding the one in `BaseTest`. Remove them and extend `BaseTest`. Also check the console above the error for a failed setup. |
+| `Profile file not found on classpath` | The profile name does not match a file in `config/`, or Maven has not copied it. Rebuild the project. |
+| `.env` change has no effect | A `-Dprofile=...` in the IntelliJ run configuration or a `PROFILE` environment variable is overriding it. |
+| `SLF4J: Failed to load class StaticLoggerBinder` | Harmless. Add `slf4j-simple` to `pom.xml` to silence it. |
+
+Appium server output is written to `target/appium.log`, which is the first place to look when a session fails.
+
+## Roadmap
+
+- [ ] `CartPage` and an add-to-cart flow with cross-screen assertions
+- [ ] Screenshot on failure (TestNG listener)
+- [ ] Reporting (Allure or Extent)
+- [ ] Wire `testng-android.xml`, `testng-ios.xml` and `testng-cloud.xml` into Surefire
+- [ ] BrowserStack and Sauce Labs profiles
+- [ ] iOS page object locators
+- [ ] GitHub Actions workflow with a profile matrix
+- [ ] Parallel execution
+
+## Author
+
+Senol Demir, [github.com/senoldemir](https://github.com/senoldemir)
