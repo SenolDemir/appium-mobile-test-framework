@@ -4,21 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5d7f31fc-075e-42ee-80cf-10ef940dc404" name="Changes" comment="Project architecture built with first sample test">
-      <change afterPath="$PROJECT_DIR$/src/test/java/tests/ProductCatalogTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/config/capabilities.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
+    <list default="true" id="5d7f31fc-075e-42ee-80cf-10ef940dc404" name="Changes" comment="Firs IOS test is done">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pages/BasePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pages/BasePage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pages/ProductDetailsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pages/ProductDetailsPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pages/ProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pages/ProductsPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/tests/BaseTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/tests/BaseTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/tests/android/AndroidTest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/tests/android/ConfigReaderTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/tests/ConfigReaderTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/config/android-emulator.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/config/android-emulator.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/config/android-real.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/config/android-real.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/config/ios-simulator.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/config/ios-simulator.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,23 +41,23 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000000000176147" />
-      <entry key="S5" value="1.0001254152147678" />
-      <entry key="S10" value="1.011198893461764" />
-      <entry key="S30" value="1.2237315664266701" />
-      <entry key="S60" value="1.4751212237787181" />
-      <entry key="M2" value="1.7813418397384653" />
-      <entry key="M5" value="2.865747957945856" />
-      <entry key="M10" value="4.337462771625483" />
-      <entry key="M15" value="5.395200474294328" />
-      <entry key="M30" value="7.888678905996667" />
-      <entry key="H1" value="11.034698253131236" />
-      <entry key="H2" value="13.803682460141523" />
-      <entry key="H4" value="15.680591135454067" />
-      <entry key="D1" value="17.578198630251226" />
-      <entry key="W1" value="17.938814095595323" />
+      <entry key="MS100" value="1.0612141057783577" />
+      <entry key="MS500" value="1.6285460388266095" />
+      <entry key="S2" value="2.7615362499344167" />
+      <entry key="S5" value="3.744766480750156" />
+      <entry key="S10" value="4.285146605241149" />
+      <entry key="S30" value="4.738700236767775" />
+      <entry key="S60" value="4.8662091565375984" />
+      <entry key="M2" value="4.93229809052392" />
+      <entry key="M5" value="4.976957051338029" />
+      <entry key="M10" value="5.153055613715983" />
+      <entry key="M15" value="5.6053775498488765" />
+      <entry key="M30" value="7.657761106995159" />
+      <entry key="H1" value="11.408172612396793" />
+      <entry key="H2" value="15.519910596378782" />
+      <entry key="H4" value="18.689148323722826" />
+      <entry key="D1" value="22.1847801785777" />
+      <entry key="W1" value="22.88090112279864" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -92,23 +79,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9460576467255959" />
-      <entry key="MS500" value="0.9889709163809315" />
-      <entry key="S2" value="0.9972312515253706" />
-      <entry key="S5" value="0.9990161799814874" />
-      <entry key="S10" value="1.0106081051347582" />
-      <entry key="S30" value="1.2233039198198443" />
-      <entry key="S60" value="1.4747713677514407" />
-      <entry key="M2" value="1.7810901602644675" />
-      <entry key="M5" value="2.865505117847506" />
-      <entry key="M10" value="4.337196918426633" />
-      <entry key="M15" value="5.394941590917292" />
-      <entry key="M30" value="7.888449707042026" />
-      <entry key="H1" value="11.034521536896369" />
-      <entry key="H2" value="13.80356709493971" />
-      <entry key="H4" value="15.680524355092341" />
-      <entry key="D1" value="17.578185972658467" />
-      <entry key="W1" value="17.938812245972514" />
+      <entry key="MS100" value="1.0321951502490538" />
+      <entry key="MS500" value="1.6195433811011153" />
+      <entry key="S2" value="2.757449111401869" />
+      <entry key="S5" value="3.742322717941661" />
+      <entry key="S10" value="4.283681643087012" />
+      <entry key="S30" value="4.738141194888777" />
+      <entry key="S60" value="4.8659195045804635" />
+      <entry key="M2" value="4.932150623963351" />
+      <entry key="M5" value="4.976897057878054" />
+      <entry key="M10" value="5.153015468071972" />
+      <entry key="M15" value="5.60532808831436" />
+      <entry key="M30" value="7.657673755454903" />
+      <entry key="H1" value="11.408064948531743" />
+      <entry key="H2" value="15.519820163710833" />
+      <entry key="H4" value="18.689088770743798" />
+      <entry key="D1" value="22.184767595625917" />
+      <entry key="W1" value="22.8808992493478" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -271,7 +258,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="initial commit" />
     <MESSAGE value="Project architecture built with first sample test" />
-    <option name="LAST_COMMIT_MESSAGE" value="Project architecture built with first sample test" />
+    <MESSAGE value="Firs IOS test is done" />
+    <option name="LAST_COMMIT_MESSAGE" value="Firs IOS test is done" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
