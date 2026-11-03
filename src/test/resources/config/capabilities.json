@@ -1,0 +1,20 @@
+{
+  "android": {
+    "appium:automationName": "UiAutomator2",
+    "appium:platformVersion": "15",
+    "appium:deviceName": "emulator-5554",
+    "appium:udid": "emulator-5554",
+    "appium:app": "/Users/sam/<your-project>/apps/mda-2.3.0-27.apk",
+    "appium:appWaitActivity": "*",
+    "appium:autoGrantPermissions": true,
+    "appium:newCommandTimeout": 120,
+    "appium:noReset": false
+  },
+  "ios": {
+    "appium:automationName": "XCUITest",
+    "appium:platformVersion": "27.0",
+    "appium:deviceName": "iPhone 17 Pro",
+    "appium:app": "/Users/sam/<your-project>/apps/MyDemoApp.app",
+    "appium:newCommandTimeout": 120
+  }
+}

@@ -1,5 +1,14 @@
 # Appium Mobile Test Framework
 
+[![Java 21](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![Maven](https://img.shields.io/badge/Maven-3.9%2B-C71A36?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
+[![Appium](https://img.shields.io/badge/Appium-3-EE376D?logo=appium&logoColor=white)](https://appium.io/)
+[![TestNG](https://img.shields.io/badge/TestNG-7.10-DC143C)](https://testng.org/)
+[![Android](https://img.shields.io/badge/Android-Automation-3DDC84?logo=android&logoColor=white)](https://www.android.com/)
+[![iOS](https://img.shields.io/badge/iOS-Automation-000000?logo=apple&logoColor=white)](https://www.apple.com/ios/)
+![BrowserStack](https://img.shields.io/badge/BrowserStack-Cloud%20Testing-FF6C37?logo=browserstack&logoColor=white)
+![SauceLabs](https://img.shields.io/badge/Sauce%20Labs-Cloud%20Testing-E2231A?logo=saucelabs&logoColor=white)
+
 A config-driven mobile test automation framework built with **Appium 3**, **Java 21**, **TestNG** and the **Page Object Model**. One setting (`PROFILE`) switches the same tests between an Android emulator, a real device, an iOS simulator and, later, cloud providers.
 
 The app under test is the [Sauce Labs My Demo App](https://github.com/saucelabs/my-demo-app-android).
@@ -25,7 +34,9 @@ The app under test is the [Sauce Labs My Demo App](https://github.com/saucelabs/
 - Appium Java client 10.1.1, Appium server 3 (UiAutomator2 / XCUITest)
 - TestNG 7.10
 - dotenv-java for local settings
-- IntelliJ IDEA, GitHub Copilot, GitHub Actions (planned)
+- IntelliJ IDEA with the Appium MCP server configured, GitHub Copilot, GitHub Actions (planned)
+
+The Appium MCP server is available from IntelliJ IDEA for MCP-enabled development workflows. It is an IDE integration; running the framework's tests still uses the Appium Java client and does not require MCP.
 
 ## How it works
 
@@ -45,18 +56,21 @@ Test -> BaseTest -> DriverFactory -> CapabilitiesFactory -> ConfigReader -> conf
 ```
 .
 ├── pom.xml
-├── .env                    # local settings (not committed)
-├── .env.example            # template for .env
-├── apps/                   # app binaries (mda-2.3.0-27.apk)
-└── src
-    ├── main/resources/config/
-    │   ├── android-emulator.properties
-    │   ├── android-real.properties
-    │   └── ios-simulator.properties
-    └── test/java
-        ├── pages/          # BasePage, ProductsPage, ProductDetailsPage
-        ├── tests/          # BaseTest, android tests
-        └── utils/          # ConfigReader, CapabilitiesFactory, DriverFactory, AppiumServerManager
+├── testng.xml
+├── .env.example                 # Template for local settings
+├── apps/
+│   ├── mda-2.3.0-27.apk         # Android app
+│   ├── SauceLabs-Demo-App.ipa   # iOS app
+│   └── My Demo App.app/         # iOS simulator app
+└── src/test/
+    ├── java/
+    │   ├── pages/               # BasePage, ProductsPage, ProductDetailsPage
+    │   ├── tests/               # BaseTest and platform tests
+    │   └── utils/               # ConfigReader, CapabilitiesFactory, DriverFactory, AppiumServerManager
+    └── resources/config/
+        ├── android-emulator.properties
+        ├── android-real.properties
+        └── ios-simulator.properties
 ```
 
 ## Prerequisites

@@ -22,6 +22,7 @@ public class BaseTest {
 
     @BeforeClass(alwaysRun = true)
     public void startSession() {
+        System.out.println(">>> BaseTest.startSession() running");
         System.out.println("Running with profile: " + ConfigReader.getProfile());
         driver = DriverFactory.create();
     }
