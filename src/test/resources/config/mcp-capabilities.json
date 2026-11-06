@@ -1,7 +1,7 @@
 {
   "android": {
     "appium:automationName": "UiAutomator2",
-    "appium:platformVersion": "16",
+    "appium:platformVersion": "15",
     "appium:deviceName": "Pixel 8",
     "appium:udid": "emulator-5554",
     "appium:app": "/Users/nuvanda/SDET/IdeaProjects/appium-mobile-test-framework/apps/mda-2.3.0-27.apk",

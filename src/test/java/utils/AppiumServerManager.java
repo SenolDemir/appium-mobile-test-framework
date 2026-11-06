@@ -38,7 +38,7 @@ public class AppiumServerManager {
                 .withIPAddress(HOST)
                 .usingPort(PORT)
                 .withTimeout(Duration.ofSeconds(60))
-                .withArgument(GeneralServerFlag.LOG_LEVEL, "info")
+                .withArgument(GeneralServerFlag.LOG_LEVEL, "warn")
                 .withLogFile(new File("target/appium.log"));
 
         String mainJs = ENV.get("APPIUM_MAIN_JS");
