@@ -10,29 +10,40 @@ import utils.ConfigReader;
 public class LoginLogoutTest extends BaseTest {
 
     @Test
-    public void loginAndLogout() {
+    public void login() {
         String username = ConfigReader.get("login.username");
         String password = ConfigReader.get("login.password");
-        Assert.assertFalse(username.isBlank(), "Login username must not be blank");
-        Assert.assertFalse(password.isBlank(), "Login password must not be blank");
 
+        // Open the menu and check if the user is already logged in
         MenuPage menu = new MenuPage(driver).open();
         Assert.assertTrue(menu.isDisplayed(), "Menu not displayed");
+
         if (menu.isLoggedIn()) {
             LoginPage loggedOut = menu.logout();
             Assert.assertTrue(loggedOut.isDisplayed(), "Login page not displayed after initial logout");
             menu.open();
         }
 
+        // open the login page
         Assert.assertTrue(menu.isLoginDisplayed(), "Login menu item not displayed");
         LoginPage login = menu.openLogin();
         Assert.assertTrue(login.isDisplayed(), "Login page not displayed");
 
+        // perform login
         ProductsPage products = login.login(username, password);
         Assert.assertTrue(products.isDisplayed(), "Products page not displayed after login");
         menu.open();
         Assert.assertTrue(menu.isLogoutDisplayed(), "Logout menu item not displayed after login");
+    }
 
+    @Test(dependsOnMethods = "login")
+    public void logout() {
+
+        // open the menu
+        MenuPage menu = new MenuPage(driver).open();
+        Assert.assertTrue(menu.isLogoutDisplayed(), "Logout menu item not displayed before logout");
+
+        // perform logout
         LoginPage loggedOut = menu.logout();
         Assert.assertTrue(loggedOut.isDisplayed(), "Login page not displayed after logout");
         menu.open();

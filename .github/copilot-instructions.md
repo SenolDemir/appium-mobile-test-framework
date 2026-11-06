@@ -18,6 +18,17 @@
 - The project is currently organized under `src/test/java` and `src/test/resources`; keep new test framework code and profile resources in those locations unless the build is intentionally changed.
 - Main areas: `pages/` for screen objects, `tests/` for TestNG tests and lifecycle, `utils/` for configuration, capabilities, drivers, and Appium server setup.
 
+## Appium MCP rules
+- An Appium server is started manually at http://127.0.0.1:4723.
+- Always create MCP sessions with platform=android and
+  remoteServerUrl=http://127.0.0.1:4723. Never use the embedded driver.
+- Before creating a session, list sessions and delete existing ones.
+- Delete the MCP session when exploration is finished.
+- If an MCP call fails, report the error first and ask before using any
+  other tool.
+- Do not add helper scripts (Python, shell) to the repo, and never print
+  .env values.
+
 ## Implementation conventions
 
 - Keep tests focused on user-visible behavior. Put locators and screen interactions in page objects, not test methods.
