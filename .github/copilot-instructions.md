@@ -19,10 +19,14 @@
 - Main areas: `pages/` for screen objects, `tests/` for TestNG tests and lifecycle, `utils/` for configuration, capabilities, drivers, and Appium server setup.
 
 ## Appium MCP rules
-- An Appium server is started manually at http://127.0.0.1:4723.
-- Always create MCP sessions with platform=android and
-  remoteServerUrl=http://127.0.0.1:4723. Never use the embedded driver.
-- Before creating a session, list sessions and delete existing ones.
+- Check whether an Appium server is already running with
+  GET http://127.0.0.1:4723/status. If it is, use it. If not, start it
+  with `appium` and stop it when exploration is finished.
+- Device and capabilities: if the prompt specifies them, use those. If not,
+  use the active profile in src/test/resources/config/. Never invent
+  device values.
+- Before creating a session, list sessions. If one exists, ask before
+  deleting it.
 - Delete the MCP session when exploration is finished.
 - If an MCP call fails, report the error first and ask before using any
   other tool.

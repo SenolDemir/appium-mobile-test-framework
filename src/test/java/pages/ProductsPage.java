@@ -3,6 +3,8 @@ package pages;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class ProductsPage extends BasePage {
 
@@ -18,10 +20,9 @@ public class ProductsPage extends BasePage {
     private static final By IOS_FIRST_PRODUCT = AppiumBy.iOSClassChain(
             "**/XCUIElementTypeOther[`name == \"Catalog-screen\"`]/**/XCUIElementTypeCell[1]/XCUIElementTypeOther");
 
-    // TODO (iOS): placeholder, not verified on a simulator yet.
-    // Inspect the catalog screen with Appium Inspector and replace this locator.
     private static final By IOS_FIRST_PRODUCT_TITLE = AppiumBy.iOSClassChain(
             "**/XCUIElementTypeOther[`name == \"Catalog-screen\"`]/**/XCUIElementTypeCell[1]/**/XCUIElementTypeStaticText[1]");
+    private static final By IOS_SAVE_PASSWORD_NOT_NOW = AppiumBy.accessibilityId("Not Now");
 
     private final By firstProduct;
     private final By firstProductTitle;
@@ -33,6 +34,19 @@ public class ProductsPage extends BasePage {
     }
 
     public boolean isDisplayed() {
+        if (!isAndroid()) {
+            try {
+                wait.until(ExpectedConditions.or(
+                        ExpectedConditions.visibilityOfElementLocated(firstProduct),
+                        ExpectedConditions.visibilityOfElementLocated(IOS_SAVE_PASSWORD_NOT_NOW)));
+            } catch (TimeoutException e) {
+                return false;
+            }
+            if (driver.findElements(IOS_SAVE_PASSWORD_NOT_NOW).stream()
+                    .anyMatch(element -> element.isDisplayed())) {
+                click(IOS_SAVE_PASSWORD_NOT_NOW);
+            }
+        }
         return isVisible(firstProduct);
     }
 

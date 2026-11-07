@@ -14,7 +14,6 @@ public class MenuPage extends BasePage {
     private static final By ANDROID_CATALOG = AppiumBy.androidUIAutomator(
             "new UiSelector().resourceId(\"com.saucelabs.mydemoapp.android:id/itemTV\").text(\"Catalog\")");
 
-    // iOS locators are based on the bundled app's identifiers and need simulator verification.
     private static final By IOS_MENU_BUTTON = AppiumBy.accessibilityId("More-tab-item");
     private static final By IOS_LOGIN = AppiumBy.accessibilityId("Login Button");
     private static final By IOS_LOGOUT = AppiumBy.accessibilityId("LogOut-menu-item");
@@ -34,7 +33,9 @@ public class MenuPage extends BasePage {
     }
 
     public MenuPage open() {
-        click(menuButton);
+        if (!isMenuOpen()) {
+            click(menuButton);
+        }
         return this;
     }
 
@@ -42,6 +43,11 @@ public class MenuPage extends BasePage {
         return wait.until(ExpectedConditions.or(
                 ExpectedConditions.visibilityOfElementLocated(login),
                 ExpectedConditions.visibilityOfElementLocated(logout)));
+    }
+
+    private boolean isMenuOpen() {
+        return driver.findElements(login).stream().anyMatch(element -> element.isDisplayed())
+                || driver.findElements(logout).stream().anyMatch(element -> element.isDisplayed());
     }
 
     public boolean isLoginDisplayed() {

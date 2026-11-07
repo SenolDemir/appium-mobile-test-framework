@@ -10,7 +10,6 @@ public class LoginPage extends BasePage {
     private static final By ANDROID_PASSWORD = AppiumBy.id("com.saucelabs.mydemoapp.android:id/passwordET");
     private static final By ANDROID_LOGIN_BUTTON = AppiumBy.id("com.saucelabs.mydemoapp.android:id/loginBtn");
 
-    // iOS locators are based on the bundled app's UI and need simulator verification.
     private static final By IOS_USERNAME = AppiumBy.iOSClassChain("**/XCUIElementTypeTextField[1]");
     private static final By IOS_PASSWORD = AppiumBy.iOSClassChain("**/XCUIElementTypeSecureTextField[1]");
     private static final By IOS_LOGIN_BUTTON = AppiumBy.iOSClassChain("**/XCUIElementTypeButton[`label == \"Login\"`]");
