@@ -5,6 +5,7 @@
             <class name="tests.ConfigReaderTest"/>
             <class name="tests.LoginLogoutTest"/>
             <class name="tests.ProductCatalogTest"/>
+            <class name="tests.AddToCartTest"/>
         </classes>
     </test>
 </suite>

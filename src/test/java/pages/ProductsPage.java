@@ -22,15 +22,19 @@ public class ProductsPage extends BasePage {
 
     private static final By IOS_FIRST_PRODUCT_TITLE = AppiumBy.iOSClassChain(
             "**/XCUIElementTypeOther[`name == \"Catalog-screen\"`]/**/XCUIElementTypeCell[1]/**/XCUIElementTypeStaticText[1]");
+    private static final By ANDROID_CART_BADGE = AppiumBy.id(ANDROID_APP_ID + "cartTV");
+    private static final By IOS_CART_BADGE = AppiumBy.accessibilityId("Cart-tab-item");
     private static final By IOS_SAVE_PASSWORD_NOT_NOW = AppiumBy.accessibilityId("Not Now");
 
     private final By firstProduct;
     private final By firstProductTitle;
+    private final By cartBadge;
 
     public ProductsPage(AppiumDriver driver) {
         super(driver);
         this.firstProduct = isAndroid() ? ANDROID_FIRST_PRODUCT : IOS_FIRST_PRODUCT;
         this.firstProductTitle = isAndroid() ? ANDROID_FIRST_PRODUCT_TITLE : IOS_FIRST_PRODUCT_TITLE;
+        this.cartBadge = isAndroid() ? ANDROID_CART_BADGE : IOS_CART_BADGE;
     }
 
     public boolean isDisplayed() {
@@ -52,6 +56,13 @@ public class ProductsPage extends BasePage {
 
     public String getFirstProductTitle() {
         return getText(firstProductTitle);
+    }
+
+    public boolean hasCartBadge() {
+        return driver.findElements(cartBadge).stream()
+                .anyMatch(element -> element.isDisplayed()
+                        && !element.getText().isBlank()
+                        && !"0".equals(element.getText().trim()));
     }
 
     public ProductDetailsPage openFirstProduct() {

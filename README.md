@@ -115,12 +115,12 @@ APPIUM_PORT=4723
 APPIUM_MAIN_JS=/opt/homebrew/lib/node_modules/appium/index.js
 NODE_PATH_BIN=/opt/homebrew/opt/node@22/bin/node
 ANDROID_UDID=
-USER_NAME=
-PASSWORD=
+DEMO_USERNAME=
+DEMO_PASSWORD=
 ```
 
 `APPIUM_MAIN_JS` and `NODE_PATH_BIN` are optional. If they are missing, the server manager falls back to auto-detection. This matters on macOS, where IntelliJ often does not inherit the terminal's `PATH`.
-Set `USER_NAME` and `PASSWORD` to a valid My Demo App account for the login/logout test. Environment variables take precedence over `.env`; keep the values private.
+Set `DEMO_USERNAME` and `DEMO_PASSWORD` to a valid My Demo App account. Environment variables take precedence over `.env`; keep the values private.
 
 ## Running tests
 

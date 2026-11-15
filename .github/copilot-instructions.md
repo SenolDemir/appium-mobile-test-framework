@@ -4,7 +4,7 @@
 
 - This is a config-driven mobile test automation framework using **Appium 3**, **Java 21**, **TestNG**
   with **Page Object Model**.
-- Build tool: Maven 3.9+. IDE: IntelliJ IDEA. CI: GitHub Actions (planned). JavaFaker 1.0.2 (test data), dotenv-java 3.2.0 (local settings)
+- Build tool: Maven 3.9+. IDE: IntelliJ IDEA. CI: GitHub Actions (planned). JavaFaker (test data), dotenv-java 3.2.0 (local settings)
 - Appium Java client **10.1.1** (`io.appium:java-client`), Appium server 3 with UiAutomator2 / XCUITest
 - One setting (`PROFILE`) switches the same tests between an Android emulator, an Android real device, an iOS simulator, and (planned) BrowserStack and Sauce Labs.
 - Appium MCP (`appium-mcp`) is configured in IntelliJ as a development aid for inspecting elements, exploring the app.
@@ -16,22 +16,11 @@
 ## Architecture
 
 - The project is currently organized under `src/test/java` and `src/test/resources`; keep new test framework code and profile resources in those locations unless the build is intentionally changed.
-- Main areas: `pages/` for screen objects, `tests/` for TestNG tests and lifecycle, `utils/` for configuration, capabilities, drivers, and Appium server setup.
+-  `pages/` for screen objects, `tests/` for TestNG tests and lifecycle, `utils/` for configuration, capabilities, drivers, and Appium server setup.
 
-## Appium MCP rules
-- Check whether an Appium server is already running with
-  GET http://127.0.0.1:4723/status. If it is, use it. If not, start it
-  with `appium` and stop it when exploration is finished.
-- Device and capabilities: if the prompt specifies them, use those. If not,
-  use the active profile in src/test/resources/config/. Never invent
-  device values.
-- Before creating a session, list sessions. If one exists, ask before
-  deleting it.
-- Delete the MCP session when exploration is finished.
-- If an MCP call fails, report the error first and ask before using any
-  other tool.
-- Do not add helper scripts (Python, shell) to the repo, and never print
-  .env values.
+## Appium MCP
+- For exploring the app through Appium MCP, follow the `appium-explore-and-generate` skill.
+- appium-mcp is a development aid only. Never add it to `pom.xml` or test code.
 
 ## Implementation conventions
 

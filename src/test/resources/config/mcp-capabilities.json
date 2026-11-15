@@ -2,7 +2,7 @@
   "android": {
     "appium:automationName": "UiAutomator2",
     "appium:platformVersion": "15",
-    "appium:deviceName": "Pixel 8",
+    "appium:deviceName": "Pixel_7_API_35",
     "appium:udid": "emulator-5554",
     "appium:app": "/Users/nuvanda/SDET/IdeaProjects/appium-mobile-test-framework/apps/mda-2.3.0-27.apk",
     "appium:appWaitActivity": "*",
@@ -11,10 +11,12 @@
     "appium:noReset": false
   },
   "ios": {
+    "platformName": "iOS",
     "appium:automationName": "XCUITest",
     "appium:platformVersion": "27.2",
     "appium:deviceName": "iPhone 17",
-    "appium:app": "/Users/nuvanda/SDET/IdeaProjects/appium-mobile-test-framework/apps/MyDemoApp.app",
+    "appium:udid": "261B5DFA-004D-489E-A659-F41E8C6C003F",
+    "appium:app": "/Users/nuvanda/SDET/IdeaProjects/appium-mobile-test-framework/apps/My Demo App.app",
     "appium:newCommandTimeout": 120
   }
 }

@@ -10,11 +10,14 @@ Runs the TestNG suite in `testng.xml` using the selected profile.
 The profile defaults to `android-emulator` unless overridden by `PROFILE` or `.env`.
 
 
-if you use appium inspector run appium with following command:
+# if you use appium inspector run appium with following command:
 `appium --allow-cors`
 
 run all tests with default profile (android emulator):
 `mvn test`
+
+run all tests with android emulator profile:
+`mvn test -Dprofile=android-emulator`
 
 run all tests with ios simulator profile:
 `mvn test -Dprofile=ios-simulator`
@@ -36,3 +39,6 @@ Other available local profiles include `android-emulator` and `android-real`.
 Overrides a capability that is already defined in the selected profile, without editing the profile file.
 `mvn test -Dprofile=android-emulator -Dcap.platformVersion=14`
 
+
+# install / uninstall demo app on the emulator
+`adb uninstall com.saucelabs.mydemoapp.android`
