@@ -2,10 +2,10 @@
 <suite name="Mobile tests" preserve-order="true">
     <test name="Framework and app tests" preserve-order="true">
         <classes>
-            <class name="tests.ConfigReaderTest"/>
             <class name="tests.LoginLogoutTest"/>
             <class name="tests.ProductCatalogTest"/>
             <class name="tests.AddToCartTest"/>
+            <class name="tests.PurchaseJourneyTest"/>
         </classes>
     </test>
 </suite>

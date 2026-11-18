@@ -19,15 +19,20 @@ public class ProductDetailsPage extends BasePage {
     private static final By ANDROID_CART_BADGE = AppiumBy.id(ANDROID_APP_ID + "cartTV");
 
     private static final By IOS_PRODUCT_TITLE = AppiumBy.iOSClassChain(
-            "**/XCUIElementTypeOther[`name == \"ProductDetails-screen\"`]/**/XCUIElementTypeStaticText[1]");
+            "**/XCUIElementTypeOther[`name == \"ProductDetails-screen\"`]/**/XCUIElementTypeStaticText[`label BEGINSWITH \"Sauce Labs Backpack\"`]");
     private static final By IOS_PRODUCT_PRICE = AppiumBy.iOSClassChain(
-            "**/XCUIElementTypeOther[`name == \"ProductDetails-screen\"`]/**/XCUIElementTypeStaticText[2]");
-    private static final By IOS_BLUE_COLOR = AppiumBy.accessibilityId("blue");
-    private static final By IOS_QUANTITY = AppiumBy.accessibilityId("Quantity");
-    private static final By IOS_INCREMENT = AppiumBy.accessibilityId("Increase quantity");
-    private static final By IOS_DECREMENT = AppiumBy.accessibilityId("Decrease quantity");
+            "**/XCUIElementTypeOther[`name == \"ProductDetails-screen\"`]/**/XCUIElementTypeStaticText[`label BEGINSWITH \"$\"`]");
+    private static final By IOS_BLUE_COLOR = AppiumBy.accessibilityId("BlueColorUnSelected Icons");
+    private static final By IOS_QUANTITY = AppiumBy.iOSClassChain(
+            "**/XCUIElementTypeOther[`name == \"ProductDetails-screen\"`]/**/XCUIElementTypeStaticText[`label MATCHES \"[0-9]+\"`]");
+    private static final By IOS_INCREMENT = AppiumBy.accessibilityId("AddPlus Icons");
+    private static final By IOS_DECREMENT = AppiumBy.accessibilityId("SubtractMinus Icons");
     private static final By IOS_ADD_TO_CART = AppiumBy.accessibilityId("Add To Cart");
-    private static final By IOS_CART_BADGE = AppiumBy.accessibilityId("Cart");
+    private static final By IOS_CART_BADGE = AppiumBy.accessibilityId("Cart-tab-item");
+    // The badge count is rendered as a StaticText whose "value" holds the number; iOS marks it
+    // not visible/accessible for screen readers, so it must be read via presence + attribute.
+    private static final By IOS_CART_COUNT = AppiumBy.iOSClassChain(
+            "**/XCUIElementTypeStaticText[`value MATCHES \"[0-9]+\"`]");
 
     private final By productTitle;
     private final By productPrice;
@@ -107,6 +112,14 @@ public class ProductDetailsPage extends BasePage {
     }
 
     public String getCartBadgeText() {
+        if (!isAndroid()) {
+            return getPresentAttribute(IOS_CART_COUNT, "value");
+        }
         return getText(cartBadge);
+    }
+
+    public CartPage openCart() {
+        click(cartBadge);
+        return new CartPage(driver);
     }
 }

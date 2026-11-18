@@ -19,7 +19,9 @@
 -  `pages/` for screen objects, `tests/` for TestNG tests and lifecycle, `utils/` for configuration, capabilities, drivers, and Appium server setup.
 
 ## Appium MCP
-- For exploring the app through Appium MCP, follow the `appium-explore-and-generate` skill.
+- Before creating a session, list sessions. If one exists, ask before deleting it. 
+- One session at a time. To explore both platforms, finish one, close its session, then start the other.
+- Close the session when exploration is finished.
 - appium-mcp is a development aid only. Never add it to `pom.xml` or test code.
 
 ## Implementation conventions

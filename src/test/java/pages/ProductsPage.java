@@ -4,7 +4,6 @@ import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class ProductsPage extends BasePage {
 
@@ -18,13 +17,12 @@ public class ProductsPage extends BasePage {
             "new UiSelector().resourceId(\"" + ANDROID_APP_ID + "titleTV\").instance(0)");
 
     private static final By IOS_FIRST_PRODUCT = AppiumBy.iOSClassChain(
-            "**/XCUIElementTypeOther[`name == \"Catalog-screen\"`]/**/XCUIElementTypeCell[1]/XCUIElementTypeOther");
+            "**/XCUIElementTypeOther[`name == \"ProductItem\"`][1]/XCUIElementTypeImage");
 
     private static final By IOS_FIRST_PRODUCT_TITLE = AppiumBy.iOSClassChain(
-            "**/XCUIElementTypeOther[`name == \"Catalog-screen\"`]/**/XCUIElementTypeCell[1]/**/XCUIElementTypeStaticText[1]");
+            "**/XCUIElementTypeOther[`name == \"ProductItem\"`][1]/XCUIElementTypeStaticText[1]");
     private static final By ANDROID_CART_BADGE = AppiumBy.id(ANDROID_APP_ID + "cartTV");
     private static final By IOS_CART_BADGE = AppiumBy.accessibilityId("Cart-tab-item");
-    private static final By IOS_SAVE_PASSWORD_NOT_NOW = AppiumBy.accessibilityId("Not Now");
 
     private final By firstProduct;
     private final By firstProductTitle;
@@ -40,15 +38,9 @@ public class ProductsPage extends BasePage {
     public boolean isDisplayed() {
         if (!isAndroid()) {
             try {
-                wait.until(ExpectedConditions.or(
-                        ExpectedConditions.visibilityOfElementLocated(firstProduct),
-                        ExpectedConditions.visibilityOfElementLocated(IOS_SAVE_PASSWORD_NOT_NOW)));
+                dismissIosSavePasswordPromptIfPresent(firstProduct);
             } catch (TimeoutException e) {
                 return false;
-            }
-            if (driver.findElements(IOS_SAVE_PASSWORD_NOT_NOW).stream()
-                    .anyMatch(element -> element.isDisplayed())) {
-                click(IOS_SAVE_PASSWORD_NOT_NOW);
             }
         }
         return isVisible(firstProduct);

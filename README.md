@@ -126,6 +126,8 @@ Set `DEMO_USERNAME` and `DEMO_PASSWORD` to a valid My Demo App account. Environm
 
 See [Maven Test Commands](commands.md) for common commands to run the full suite, select a profile, run a test class, or override a capability. Start the target emulator or simulator before running UI tests.
 
+`PurchaseJourneyTest` covers the checkout flow on Android and iOS. It uses the configured login credentials, a generated shipping address, and the demo card in `TestData`. The cart color is read from its visible label on iOS and from the center pixel of its visual swatch on Android.
+
 In IntelliJ, use the green run arrow. It reads `PROFILE` from `.env`. Keep `-Dprofile=...` out of the run configuration's VM options unless you want it to override `.env`.
 
 ### Profile priority

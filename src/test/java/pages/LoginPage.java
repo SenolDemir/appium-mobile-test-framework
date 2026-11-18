@@ -13,6 +13,7 @@ public class LoginPage extends BasePage {
     private static final By IOS_USERNAME = AppiumBy.iOSClassChain("**/XCUIElementTypeTextField[1]");
     private static final By IOS_PASSWORD = AppiumBy.iOSClassChain("**/XCUIElementTypeSecureTextField[1]");
     private static final By IOS_LOGIN_BUTTON = AppiumBy.iOSClassChain("**/XCUIElementTypeButton[`label == \"Login\"`]");
+    private static final By IOS_SHIPPING_HEADING = AppiumBy.accessibilityId("Enter a shipping address");
 
     private final By username;
     private final By password;
@@ -30,9 +31,24 @@ public class LoginPage extends BasePage {
     }
 
     public ProductsPage login(String usernameValue, String passwordValue) {
+        submitCredentials(usernameValue, passwordValue);
+        return new ProductsPage(driver);
+    }
+
+    public ShippingAddressPage loginForCheckout(String usernameValue, String passwordValue) {
+        submitCredentials(usernameValue, passwordValue);
+        if (!isAndroid()) {
+            dismissIosSavePasswordPromptIfPresent(IOS_SHIPPING_HEADING);
+        }
+        return new ShippingAddressPage(driver);
+    }
+
+    private void submitCredentials(String usernameValue, String passwordValue) {
         enterText(username, usernameValue);
         enterText(password, passwordValue);
+        if (!isAndroid()) {
+            driver.executeScript("mobile: hideKeyboard");
+        }
         click(loginButton);
-        return new ProductsPage(driver);
     }
 }

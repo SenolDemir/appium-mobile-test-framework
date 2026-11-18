@@ -26,10 +26,10 @@ run all tests with android real device profile:
 `mvn test -Dprofile=android-real`
 
 run a specific test class
-`mvn test -Dtest=ProductCatalogTest`
+`mvn test -Dtest=PurchaseJourneyTest`
 
 run a test class with a profile
-`mvn test -Dprofile=android-emulator -Dtest=ProductCatalogTest`
+`mvn test -Dprofile=ios-simulator -Dtest=PurchaseJourneyTestt`
 
 
 Other available local profiles include `android-emulator` and `android-real`.
