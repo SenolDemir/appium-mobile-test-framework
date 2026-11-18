@@ -37,6 +37,14 @@ public final class ConfigReader {
         return has(key) ? get(key) : defaultValue;
     }
 
+    public static String getDemoUsername() {
+        return getDemoCredential("DEMO_USERNAME");
+    }
+
+    public static String getDemoPassword() {
+        return getDemoCredential("DEMO_PASSWORD");
+    }
+
     public static boolean has(String key) {
         return rawValue(key) != null;
     }
@@ -110,5 +118,15 @@ public final class ConfigReader {
         }
         m.appendTail(sb);
         return sb.toString();
+    }
+
+    private static String getDemoCredential(String key) {
+        String value = System.getenv(key);
+        if (value == null) value = ENV.get(key);
+        if (value == null || value.isBlank()) {
+            throw new IllegalStateException(
+                    "Missing demo credential '" + key + "'. Add it to .env or set it as an environment variable.");
+        }
+        return value;
     }
 }

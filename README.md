@@ -34,9 +34,10 @@ The app under test is the [Sauce Labs My Demo App](https://github.com/saucelabs/
 - Appium Java client 10.1.1, Appium server 3 (UiAutomator2 / XCUITest)
 - TestNG 7.10
 - dotenv-java for local settings
-- IntelliJ IDEA with the Appium MCP server configured, GitHub Copilot, GitHub Actions (planned)
+- IntelliJ IDEA, GitHub Copilot, and the optional Appium MCP development integration
+- GitHub Actions (planned)
 
-The Appium MCP server is available from IntelliJ IDEA for MCP-enabled development workflows. It is an IDE integration; running the framework's tests still uses the Appium Java client and does not require MCP.
+Appium MCP is an optional IDE aid for exploring the app and generating tests. Its reusable Android and iOS capability presets are in `src/test/resources/config/mcp-capabilities.json`. Update the device identifiers and local app paths in that file to match your machine before using the presets. MCP is separate from the framework's Maven test execution, which uses the Appium Java client and profile properties.
 
 ## How it works
 
@@ -57,6 +58,8 @@ Test -> BaseTest -> DriverFactory -> CapabilitiesFactory -> ConfigReader -> conf
 .
 ├── pom.xml
 ├── testng.xml
+├── .github/
+│   └── copilot-instructions.md   # Repository-specific guidance for GitHub Copilot
 ├── .env.example                 # Template for local settings
 ├── apps/
 │   ├── mda-2.3.0-27.apk         # Android app
@@ -70,7 +73,8 @@ Test -> BaseTest -> DriverFactory -> CapabilitiesFactory -> ConfigReader -> conf
     └── resources/config/
         ├── android-emulator.properties
         ├── android-real.properties
-        └── ios-simulator.properties
+        ├── ios-simulator.properties
+        └── mcp-capabilities.json # Optional Appium MCP Android/iOS session presets
 ```
 
 ## Prerequisites
@@ -99,6 +103,10 @@ Test -> BaseTest -> DriverFactory -> CapabilitiesFactory -> ConfigReader -> conf
    npm root -g      # APPIUM_MAIN_JS = <this path>/appium/index.js
    ```
 
+### Appium MCP in IntelliJ
+
+Appium MCP is for IDE-based app exploration; it is not needed to build or run the Maven tests. For MCP sessions, start an Appium server manually at `http://127.0.0.1:4723`, then use the capability presets in `src/test/resources/config/mcp-capabilities.json`. The presets include machine-specific values, such as the Android emulator UDID and absolute app paths, so adjust them for your device and checkout. The repository's `.github/copilot-instructions.md` contains additional project guidance for Copilot-assisted MCP exploration.
+
 ### `.env` reference
 
 ```
@@ -107,27 +115,18 @@ APPIUM_PORT=4723
 APPIUM_MAIN_JS=/opt/homebrew/lib/node_modules/appium/index.js
 NODE_PATH_BIN=/opt/homebrew/opt/node@22/bin/node
 ANDROID_UDID=
+DEMO_USERNAME=
+DEMO_PASSWORD=
 ```
 
 `APPIUM_MAIN_JS` and `NODE_PATH_BIN` are optional. If they are missing, the server manager falls back to auto-detection. This matters on macOS, where IntelliJ often does not inherit the terminal's `PATH`.
+Set `DEMO_USERNAME` and `DEMO_PASSWORD` to a valid My Demo App account. Environment variables take precedence over `.env`; keep the values private.
 
 ## Running tests
 
-Start the emulator, then:
+See [Maven Test Commands](commands.md) for common commands to run the full suite, select a profile, run a test class, or override a capability. Start the target emulator or simulator before running UI tests.
 
-```bash
-# uses PROFILE from .env
-mvn test
-
-# run one class
-mvn test -Dtest=AndroidTest
-
-# override the profile for a single run
-mvn test -Dprofile=ios-simulator
-
-# override a single capability
-mvn test -Dprofile=android-emulator -Dcap.platformVersion=14
-```
+`PurchaseJourneyTest` covers the checkout flow on Android and iOS. It uses the configured login credentials, a generated shipping address, and the demo card in `TestData`. The cart color is read from its visible label on iOS and from the center pixel of its visual swatch on Android.
 
 In IntelliJ, use the green run arrow. It reads `PROFILE` from `.env`. Keep `-Dprofile=...` out of the run configuration's VM options unless you want it to override `.env`.
 
@@ -142,7 +141,7 @@ The first match wins:
 
 ## Profiles
 
-A profile is a properties file in `src/main/resources/config/`.
+A profile is a properties file in `src/test/resources/config/`.
 
 ```properties
 platform=android
@@ -191,7 +190,7 @@ Locators stay private inside page classes, and `BasePage` provides the explicit 
 | `.env` change has no effect | A `-Dprofile=...` in the IntelliJ run configuration or a `PROFILE` environment variable is overriding it. |
 | `SLF4J: Failed to load class StaticLoggerBinder` | Harmless. Add `slf4j-simple` to `pom.xml` to silence it. |
 
-Appium server output is written to `target/appium.log`, which is the first place to look when a session fails.
+Appium server output is written to `target/appium.log`. The framework starts its server at warning level to avoid logging credential-bearing requests; separately managed Appium servers should also be configured not to log those requests. The iOS login/logout locators have not yet been verified on a simulator.
 
 ## Roadmap
 
