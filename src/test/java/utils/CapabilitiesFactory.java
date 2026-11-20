@@ -3,6 +3,7 @@ package utils;
 import org.openqa.selenium.remote.DesiredCapabilities;
 
 import java.io.File;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 
@@ -32,6 +33,12 @@ public class CapabilitiesFactory {
             String capName = key.equals("platformName") ? key : "appium:" + key;
             caps.setCapability(capName, typedValue);
         }
+
+        Map<String, String> sauceOptions = ConfigReader.getByPrefix("sauce.");
+        if (!sauceOptions.isEmpty()) {
+            caps.setCapability("sauce:options", new LinkedHashMap<String, Object>(sauceOptions));
+        }
+
         return caps;
     }
 

@@ -35,4 +35,5 @@ apps/
 
 ### Secrets ###
 .env
+appium-mcp-artifacts/
 

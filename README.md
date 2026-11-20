@@ -160,6 +160,38 @@ cap.autoGrantPermissions=true
 - `${NAME}` placeholders are filled from environment variables or `.env`, which keeps device ids and cloud credentials out of the repository.
 - `execution.mode=local` starts Appium from code. `execution.mode=cloud` skips it and uses `server.url` from the profile.
 
+### Sauce Labs profile
+
+`saucelabs-android-emulator` runs the suite on Sauce Labs instead of a local emulator:
+
+```properties
+platform=android
+execution.mode=cloud
+server.url=https://ondemand.eu-central-1.saucelabs.com:443/wd/hub
+
+cap.platformName=Android
+cap.automationName=UiAutomator2
+cap.deviceName=Android GoogleAPI Emulator
+cap.platformVersion=12.0
+cap.app=storage:filename=mda-2.3.0-27.apk
+cap.appWaitActivity=*
+cap.autoGrantPermissions=true
+
+sauce.username=${SAUCE_USERNAME}
+sauce.accessKey=${SAUCE_ACCESS_KEY}
+sauce.build=local-build
+sauce.name=MyDemoApp tests
+sauce.deviceOrientation=PORTRAIT
+```
+
+- Every `sauce.*` key is grouped into the `sauce:options` W3C capability, so it never needs a Java change either.
+- `cap.app=storage:filename=...` expects the app to already be uploaded to Sauce Storage (via the Sauce API/UI) under that file name.
+- Set `SAUCE_USERNAME` and `SAUCE_ACCESS_KEY` in `.env` or as environment variables.
+- Run with `mvn test -Dprofile=saucelabs-android-emulator`.
+- `BaseTest` reports `sauce:job-result` (passed/failed) after each test when `execution.mode=cloud`, so the Sauce dashboard reflects the actual assertion result.
+
+`saucelabs-android-real` runs the same suite on a real Sauce Labs device (`Samsung Galaxy S23 FE`, Android 15) instead of an emulator. Run with `mvn test -Dprofile=saucelabs-android-real -Dtest=<TestClass>`. Real-device minutes are limited on the free tier, so prefer targeted test classes over the full suite on this profile.
+
 ## Writing a test
 
 ```java

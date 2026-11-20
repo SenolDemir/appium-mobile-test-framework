@@ -1,7 +1,9 @@
 package tests;
 
 import io.appium.java_client.AppiumDriver;
+import org.testng.ITestResult;
 import org.testng.annotations.AfterClass;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeSuite;
@@ -25,6 +27,14 @@ public class BaseTest {
         System.out.println(">>> BaseTest.startSession() running");
         System.out.println("Running with profile: " + ConfigReader.getProfile());
         driver = DriverFactory.create();
+    }
+
+    @AfterMethod(alwaysRun = true)
+    public void reportJobResult(ITestResult result) {
+        if (driver != null && ConfigReader.isCloud()) {
+            String jobStatus = result.isSuccess() ? "passed" : "failed";
+            driver.executeScript("sauce:job-result=" + jobStatus);
+        }
     }
 
     @AfterClass(alwaysRun = true)
