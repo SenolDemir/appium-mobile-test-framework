@@ -4,11 +4,12 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.ProductDetailsPage;
 import pages.ProductsPage;
+import utils.ExtentTestManager;
 
 public class ProductCatalogTest extends BaseTest {
 
 
-    @Test
+    @Test(description = "Open first product from catalog", groups = {"smoke"})
     public void openFirstProductDetails() {
 
         ProductsPage products = new ProductsPage(driver);
@@ -19,7 +20,6 @@ public class ProductCatalogTest extends BaseTest {
 
         ProductDetailsPage details = products.openFirstProduct();
         Assert.assertTrue(details.isDisplayed(), "Product details page not displayed");
-        System.out.println("Opened product: " + details.getProductTitle());
 
         Assert.assertEquals(details.getProductTitle(), catalogTitle,
                 "Product title differs between catalog and details");

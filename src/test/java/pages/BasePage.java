@@ -10,6 +10,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Reporter;
+import utils.ExtentTestManager;
 
 import java.time.Duration;
 import java.util.Map;
@@ -32,6 +34,7 @@ public class BasePage {
     }
 
     protected void click(By locator) {
+        ExtentTestManager.info("Click: " + locator);
         wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
     }
 

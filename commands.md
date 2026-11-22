@@ -13,23 +13,33 @@ The profile defaults to `android-emulator` unless overridden by `PROFILE` or `.e
 # if you use appium inspector run appium with following command:
 `appium --allow-cors`
 
-run all tests with default profile (android emulator):
+## run all tests with default profile (android emulator):
 `mvn test`
 
-run all tests with android emulator profile:
+
+## run tests with android emulator profile:
 `mvn test -Dprofile=android-emulator`
+`mvn test -Dprofile=android-emulator -Dtest=PurchaseJourneyTest`
 
-run all tests with ios simulator profile:
+## run tests with ios simulator profile:
 `mvn test -Dprofile=ios-simulator`
+`mvn test -Dprofile=ios-simulator -Dtest=PurchaseJourneyTest`
 
-run all tests with android real device profile:
-`mvn test -Dprofile=android-real`
-
-run a specific test class
+## run a specific test class
 `mvn test -Dtest=PurchaseJourneyTest`
 
-run a test class with a profile
+## run a test class with a profile
 `mvn test -Dprofile=ios-simulator -Dtest=PurchaseJourneyTestt`
+
+
+## run tests on Sauce Labs Emulator
+`mvn test -Dprofile=saucelabs-android-real -Dtest=PurchaseJourneyTest`
+`mvn test -Dprofile=saucelabs-android-real`
+
+
+## run tests on Sauce Labs Real Device
+`mvn test -Dprofile=saucelabs-android-real -Dtest=PurchaseJourneyTest`
+
 
 
 Other available local profiles include `android-emulator` and `android-real`.

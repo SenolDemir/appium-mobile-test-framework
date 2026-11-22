@@ -7,13 +7,20 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.Listeners;
 import utils.AppiumServerManager;
 import utils.ConfigReader;
 import utils.DriverFactory;
+import utils.TestListener;
 
+@Listeners(TestListener.class)
 public class BaseTest {
 
     protected AppiumDriver driver;
+
+    public AppiumDriver getDriver() {
+        return driver;
+    }
 
     @BeforeSuite(alwaysRun = true)
     public void startServer() {
