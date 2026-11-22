@@ -26,13 +26,14 @@ The app under test is the [Sauce Labs My Demo App](https://github.com/saucelabs/
 | Cart flow (`CartPage`) | Planned |
 | BrowserStack / Sauce Labs | Planned |
 | GitHub Actions CI | Planned |
-| Reporting and screenshots on failure | Planned |
+| Reporting and screenshots on failure (ExtentReports) | Working |
 
 ## Tech stack
 
 - Java 21, Maven
 - Appium Java client 10.1.1, Appium server 3 (UiAutomator2 / XCUITest)
 - TestNG 7.10
+- ExtentReports 5.1.2 for HTML reporting
 - dotenv-java for local settings
 - IntelliJ IDEA, GitHub Copilot, and the optional Appium MCP development integration
 - GitHub Actions (planned)
@@ -69,7 +70,8 @@ Test -> BaseTest -> DriverFactory -> CapabilitiesFactory -> ConfigReader -> conf
     ├── java/
     │   ├── pages/               # BasePage, ProductsPage, ProductDetailsPage
     │   ├── tests/               # BaseTest and platform tests
-    │   └── utils/               # ConfigReader, CapabilitiesFactory, DriverFactory, AppiumServerManager
+    │   └── utils/               # ConfigReader, CapabilitiesFactory, DriverFactory, AppiumServerManager,
+    │                             # ExtentManager, ExtentTestManager, TestListener (reporting)
     └── resources/config/
         ├── android-emulator.properties
         ├── android-real.properties
@@ -210,6 +212,15 @@ public class AndroidTest extends BaseTest {
 
 Locators stay private inside page classes, and `BasePage` provides the explicit waits (`click`, `getText`, `isVisible`). If a locator breaks, it is fixed in one place.
 
+## Reporting
+
+Every run produces an ExtentReports HTML report, independent of the Surefire output:
+
+- Report path: `target/extent-report/index.html`. Open it directly in a browser after the run.
+- Each test entry logs the profile, device, platform version, automation engine and Appium session ID.
+- On failure, `TestListener` attaches a screenshot (captured from the driver as base64) to the report in addition to the exception details.
+- Default TestNG/Surefire reports (`target/surefire-reports/`) and `target/appium.log` are still produced alongside the Extent report.
+
 ## Troubleshooting
 
 | Problem | Cause and fix |
@@ -227,8 +238,8 @@ Appium server output is written to `target/appium.log`. The framework starts its
 ## Roadmap
 
 - [ ] `CartPage` and an add-to-cart flow with cross-screen assertions
-- [ ] Screenshot on failure (TestNG listener)
-- [ ] Reporting (Allure or Extent)
+- [x] Screenshot on failure (TestNG listener)
+- [x] Reporting (ExtentReports)
 - [ ] Wire `testng-android.xml`, `testng-ios.xml` and `testng-cloud.xml` into Surefire
 - [ ] BrowserStack and Sauce Labs profiles
 - [ ] iOS page object locators

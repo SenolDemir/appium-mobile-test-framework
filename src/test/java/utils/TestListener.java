@@ -2,13 +2,16 @@ package utils;
 
 import com.aventstack.extentreports.MediaEntityBuilder;
 import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.markuputils.MarkupHelper;
 import io.appium.java_client.AppiumDriver;
+import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 import tests.BaseTest;
+import org.openqa.selenium.Capabilities;
 
 public class TestListener implements ITestListener {
 
@@ -20,6 +23,18 @@ public class TestListener implements ITestListener {
                 description == null ? "" : description);
         test.assignCategory(result.getMethod().getGroups());
         test.assignDevice(ConfigReader.getProfile());
+
+        // for reporting details (device, platform, automation, session ID) in the report
+        AppiumDriver driver = ((BaseTest) result.getInstance()).getDriver();
+        Capabilities caps = driver.getCapabilities();
+        String[][] rows = {
+                {"Profile", ConfigReader.getProfile()},
+                {"Device", cap(caps, "deviceName")},
+                {"Platform version", cap(caps, "platformVersion")},
+                {"Automation", cap(caps, "automationName")},
+                {"Session ID", driver.getSessionId().toString()}
+        };
+        test.info(MarkupHelper.createTable(rows));
     }
 
     @Override
@@ -51,5 +66,13 @@ public class TestListener implements ITestListener {
     public void onFinish(ITestContext context) {
         ExtentManager.get().flush();
         ExtentTestManager.remove();
+    }
+
+    // helper: the server may return keys with or without the "appium:" prefix
+    // using in the report to show the capabilities used for the test
+    private static String cap(Capabilities caps, String name) {
+        Object v = caps.getCapability("appium:" + name);
+        if (v == null) v = caps.getCapability(name);
+        return v == null ? "n/a" : v.toString();
     }
 }
