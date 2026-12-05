@@ -70,6 +70,9 @@ public class ProductDetailsPage extends BasePage {
     }
 
     public void selectBlueColor() {
+        if (isAndroid()) {
+            scrollIntoView(blueColor);
+        }
         click(blueColor);
     }
 
@@ -77,6 +80,7 @@ public class ProductDetailsPage extends BasePage {
         if (!isAndroid()) {
             return driver.findElement(blueColor).isSelected();
         }
+        scrollIntoView(blueColor);
         if (!isVisible(blueColor) || !isVisible(selectedColorIndicator)) {
             return false;
         }
