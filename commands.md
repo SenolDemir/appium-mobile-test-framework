@@ -31,18 +31,20 @@ The profile defaults to `android-emulator` unless overridden by `PROFILE` or `.e
 ## run a test class with a profile
 `mvn test -Dprofile=ios-simulator -Dtest=PurchaseJourneyTestt`
 
+#  ---------------- SAUCE LABS ------------------------
 
 ## run tests on Sauce Labs Emulator
 `mvn test -Dprofile=saucelabs-android-real -Dtest=PurchaseJourneyTest`
 `mvn test -Dprofile=saucelabs-android-real`
 
-
 ## run tests on Sauce Labs Real Device
 `mvn test -Dprofile=saucelabs-android-real -Dtest=PurchaseJourneyTest`
 
+## run tests on Sauce Labs iOS Simulator
+`mvn test -Dprofile=saucelabs-ios-simulator -Dtest=PurchaseJourneyTest`
 
 
-Other available local profiles include `android-emulator` and `android-real`.
+
 
 ## Override a capability
 
