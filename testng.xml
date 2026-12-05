@@ -1,4 +1,6 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- utils.TestListener is registered via @Listeners on tests.BaseTest so Extent
+     reporting also works with -Dtest=<TestClass>, which bypasses this suite file. -->
 <suite name="Mobile tests" preserve-order="true">
     <test name="Framework and app tests" preserve-order="true">
         <classes>
