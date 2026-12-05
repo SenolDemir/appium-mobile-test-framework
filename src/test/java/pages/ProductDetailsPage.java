@@ -11,6 +11,11 @@ public class ProductDetailsPage extends BasePage {
     private static final By ANDROID_PRODUCT_TITLE = AppiumBy.id(ANDROID_APP_ID + "productTV");
     private static final By ANDROID_PRODUCT_PRICE = AppiumBy.id(ANDROID_APP_ID + "priceTV");
     private static final By ANDROID_BLUE_COLOR = AppiumBy.accessibilityId("Blue color");
+    // UiAutomator2's "mobile: scroll" only accepts toVisible/element on iOS; on Android the
+    // scrollable container must be searched directly, so use UiScrollable to bring the swatch
+    // into view before interacting with it.
+    private static final By ANDROID_BLUE_COLOR_SCROLL = AppiumBy.androidUIAutomator(
+            "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().description(\"Blue color\"))");
     private static final By ANDROID_SELECTED_COLOR_INDICATOR = AppiumBy.id(ANDROID_APP_ID + "aroundIV");
     private static final By ANDROID_QUANTITY = AppiumBy.id(ANDROID_APP_ID + "counterTV");
     private static final By ANDROID_INCREMENT = AppiumBy.id(ANDROID_APP_ID + "plusIV");
@@ -71,7 +76,8 @@ public class ProductDetailsPage extends BasePage {
 
     public void selectBlueColor() {
         if (isAndroid()) {
-            scrollIntoView(blueColor);
+            driver.findElement(ANDROID_BLUE_COLOR_SCROLL).click();
+            return;
         }
         click(blueColor);
     }
@@ -80,7 +86,7 @@ public class ProductDetailsPage extends BasePage {
         if (!isAndroid()) {
             return driver.findElement(blueColor).isSelected();
         }
-        scrollIntoView(blueColor);
+        driver.findElement(ANDROID_BLUE_COLOR_SCROLL);
         if (!isVisible(blueColor) || !isVisible(selectedColorIndicator)) {
             return false;
         }
