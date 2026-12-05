@@ -30,7 +30,6 @@ build/
 ### Mac OS ###
 .DS_Store
 
-apps/
 /appium-log.txt
 
 ### Secrets ###
