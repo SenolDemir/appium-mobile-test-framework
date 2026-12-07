@@ -1,0 +1,51 @@
+name: Mobile Tests (Sauce Labs)
+
+on:
+  # push:
+  #   branches: [master]
+  # pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.profile }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1          # sequential for now; raise to match your Sauce concurrency limit
+      matrix:
+        profile:
+          - saucelabs-android-emulator
+          - saucelabs-android-real
+          # - saucelabs-ios      # add back once the iOS locators are fixed
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - name: Run tests
+        env:
+          SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME }}
+          SAUCE_ACCESS_KEY: ${{ secrets.SAUCE_ACCESS_KEY }}
+        run: mvn -B test -Dprofile=${{ matrix.profile }}
+
+      - name: Upload Appium log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-log-${{ matrix.profile }}
+          path: target/appium.log
+          if-no-files-found: ignore
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports-${{ matrix.profile }}
+          path: target/surefire-reports/
