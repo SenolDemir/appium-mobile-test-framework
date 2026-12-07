@@ -33,6 +33,8 @@ jobs:
         env:
           SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME }}
           SAUCE_ACCESS_KEY: ${{ secrets.SAUCE_ACCESS_KEY }}
+          USER_NAME: ${{ secrets.APP_USER_NAME }}
+          PASSWORD: ${{ secrets.APP_PASSWORD }}
         run: mvn -B test -Dprofile=${{ matrix.profile }}
 
       - name: Upload Appium log
