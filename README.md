@@ -6,8 +6,8 @@
 [![TestNG](https://img.shields.io/badge/TestNG-7.10-DC143C)](https://testng.org/)
 [![Android](https://img.shields.io/badge/Android-Automation-3DDC84?logo=android&logoColor=white)](https://www.android.com/)
 [![iOS](https://img.shields.io/badge/iOS-Automation-000000?logo=apple&logoColor=white)](https://www.apple.com/ios/)
-![BrowserStack](https://img.shields.io/badge/BrowserStack-Cloud%20Testing-FF6C37?logo=browserstack&logoColor=white)
 ![SauceLabs](https://img.shields.io/badge/Sauce%20Labs-Cloud%20Testing-E2231A?logo=saucelabs&logoColor=white)
+[![Mobile Tests](https://github.com/senoldemir/appium-mobile-test-framework/actions/workflows/mobile-tests.yml/badge.svg)](https://github.com/senoldemir/appium-mobile-test-framework/actions/workflows/mobile-tests.yml)
 
 A config-driven mobile test automation framework built with **Appium 3**, **Java 21**, **TestNG** and the **Page Object Model**. One setting (`PROFILE`) switches the same tests between an Android emulator, a real device, an iOS simulator and, later, cloud providers.
 
@@ -24,8 +24,8 @@ The app under test is the [Sauce Labs My Demo App](https://github.com/saucelabs/
 | Android real device | Profile ready, needs `ANDROID_UDID` |
 | iOS simulator | Profile ready, not yet verified |
 | Cart flow (`CartPage`) | Planned |
-| BrowserStack / Sauce Labs | Planned |
-| GitHub Actions CI | Planned |
+| Sauce Labs | Working (Sauce Labs only, for now) |
+| GitHub Actions CI | Working (Sauce Labs only, for now) |
 | Reporting and screenshots on failure (ExtentReports) | Working |
 
 ## Tech stack
@@ -36,7 +36,7 @@ The app under test is the [Sauce Labs My Demo App](https://github.com/saucelabs/
 - ExtentReports 5.1.2 for HTML reporting
 - dotenv-java for local settings
 - IntelliJ IDEA, GitHub Copilot, and the optional Appium MCP development integration
-- GitHub Actions (planned)
+- GitHub Actions CI (Sauce Labs workflow verified; Android emulator CI workflow added, not yet verified)
 
 Appium MCP is an optional IDE aid for exploring the app and generating tests. Its reusable Android and iOS capability presets are in `src/test/resources/config/mcp-capabilities.json`. Update the device identifiers and local app paths in that file to match your machine before using the presets. MCP is separate from the framework's Maven test execution, which uses the Appium Java client and profile properties.
 
@@ -60,7 +60,10 @@ Test -> BaseTest -> DriverFactory -> CapabilitiesFactory -> ConfigReader -> conf
 ├── pom.xml
 ├── testng.xml
 ├── .github/
-│   └── copilot-instructions.md   # Repository-specific guidance for GitHub Copilot
+│   ├── copilot-instructions.md   # Repository-specific guidance for GitHub Copilot
+│   └── workflows/
+│       ├── android-emulator-test.yml  # CI on a GitHub Actions Android emulator
+│       └── saucelabs-mobile-test.yml  # CI on Sauce Labs devices (profile matrix)
 ├── .env.example                 # Template for local settings
 ├── apps/
 │   ├── mda-2.3.0-27.apk         # Android app
@@ -74,8 +77,12 @@ Test -> BaseTest -> DriverFactory -> CapabilitiesFactory -> ConfigReader -> conf
     │                             # ExtentManager, ExtentTestManager, TestListener (reporting)
     └── resources/config/
         ├── android-emulator.properties
+        ├── android-emulator-ci.properties
         ├── android-real.properties
         ├── ios-simulator.properties
+        ├── saucelabs-android-emulator.properties
+        ├── saucelabs-android-real.properties
+        ├── saucelabs-ios-simulator.properties
         └── mcp-capabilities.json # Optional Appium MCP Android/iOS session presets
 ```
 
@@ -241,9 +248,9 @@ Appium server output is written to `target/appium.log`. The framework starts its
 - [x] Screenshot on failure (TestNG listener)
 - [x] Reporting (ExtentReports)
 - [ ] Wire `testng-android.xml`, `testng-ios.xml` and `testng-cloud.xml` into Surefire
-- [ ] BrowserStack and Sauce Labs profiles
+- [x] Sauce Labs profiles
 - [ ] iOS page object locators
-- [ ] GitHub Actions workflow with a profile matrix
+- [x] GitHub Actions workflow with a profile matrix (Sauce Labs); Android emulator CI workflow added, not yet verified
 - [ ] Parallel execution
 
 ## Author

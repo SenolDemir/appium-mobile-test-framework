@@ -1,4 +1,4 @@
-name: Android emulator tests
+name: Android Emulator Mobile App Tests
 
 on:
   # push:

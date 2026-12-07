@@ -1,4 +1,4 @@
-name: Mobile Tests (Sauce Labs)
+name: Mobile App Tests (Sauce Labs)
 
 on:
   # push:
