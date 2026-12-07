@@ -48,8 +48,8 @@ jobs:
       - name: Run tests on emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          USER_NAME: ${{ secrets.USER_NAME }}
-          PASSWORD: ${{ secrets.PASSWORD }}
+          APP_USER_NAME: ${{ secrets.APP_USER_NAME }}
+          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
         with:
           api-level: 35
           target: google_apis
