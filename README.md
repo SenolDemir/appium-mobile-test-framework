@@ -1,4 +1,4 @@
-# Appium Mobile Test Framework
+# Mobile App Test Framework (Appium + Java + TestNG)
 
 [![Java 21](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
 [![Maven](https://img.shields.io/badge/Maven-3.9%2B-C71A36?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
@@ -9,7 +9,7 @@
 ![SauceLabs](https://img.shields.io/badge/Sauce%20Labs-Cloud%20Testing-E2231A?logo=saucelabs&logoColor=white)
 [![Mobile Tests](https://github.com/senoldemir/appium-mobile-test-framework/actions/workflows/mobile-tests.yml/badge.svg)](https://github.com/senoldemir/appium-mobile-test-framework/actions/workflows/mobile-tests.yml)
 
-A config-driven mobile test automation framework built with **Appium 3**, **Java 21**, **TestNG** and the **Page Object Model**. One setting (`PROFILE`) switches the same tests between an Android emulator, a real device, an iOS simulator and, later, cloud providers.
+A config-driven mobile test automation framework built with **Appium 3**, **Java 21**, **TestNG** and the **Page Object Model**. One setting (`PROFILE`) switches the same tests between an Android emulator, a real device, an iOS simulator and cloud providers.
 
 The app under test is the [Sauce Labs My Demo App](https://github.com/saucelabs/my-demo-app-android).
 
@@ -24,8 +24,8 @@ The app under test is the [Sauce Labs My Demo App](https://github.com/saucelabs/
 | Android real device | Profile ready, needs `ANDROID_UDID` |
 | iOS simulator | Profile ready, not yet verified |
 | Cart flow (`CartPage`) | Planned |
-| Sauce Labs | Working (Sauce Labs only, for now) |
-| GitHub Actions CI | Working (Sauce Labs only, for now) |
+| Sauce Labs | Working (Sauce Labs) |
+| GitHub Actions CI | Working (Sauce Labs) |
 | Reporting and screenshots on failure (ExtentReports) | Working |
 
 ## Tech stack
@@ -34,9 +34,9 @@ The app under test is the [Sauce Labs My Demo App](https://github.com/saucelabs/
 - Appium Java client 10.1.1, Appium server 3 (UiAutomator2 / XCUITest)
 - TestNG 7.10
 - ExtentReports 5.1.2 for HTML reporting
-- dotenv-java for local settings
+- dotenv-java for managing local environment variables
 - IntelliJ IDEA, GitHub Copilot, and the optional Appium MCP development integration
-- GitHub Actions CI (Sauce Labs workflow verified; Android emulator CI workflow added, not yet verified)
+- GitHub Actions CI (Sauce Labs workflow, Android emulator CI workflow)
 
 Appium MCP is an optional IDE aid for exploring the app and generating tests. Its reusable Android and iOS capability presets are in `src/test/resources/config/mcp-capabilities.json`. Update the device identifiers and local app paths in that file to match your machine before using the presets. MCP is separate from the framework's Maven test execution, which uses the Appium Java client and profile properties.
 
@@ -242,16 +242,7 @@ Every run produces an ExtentReports HTML report, independent of the Surefire out
 
 Appium server output is written to `target/appium.log`. The framework starts its server at warning level to avoid logging credential-bearing requests; separately managed Appium servers should also be configured not to log those requests. The iOS login/logout locators have not yet been verified on a simulator.
 
-## Roadmap
-
-- [ ] `CartPage` and an add-to-cart flow with cross-screen assertions
-- [x] Screenshot on failure (TestNG listener)
-- [x] Reporting (ExtentReports)
-- [ ] Wire `testng-android.xml`, `testng-ios.xml` and `testng-cloud.xml` into Surefire
-- [x] Sauce Labs profiles
-- [ ] iOS page object locators
-- [x] GitHub Actions workflow with a profile matrix (Sauce Labs); Android emulator CI workflow added, not yet verified
-- [ ] Parallel execution
+--- 
 
 ## Author
 
