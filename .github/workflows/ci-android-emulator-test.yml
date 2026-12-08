@@ -1,4 +1,4 @@
-name: Android Emulator Mobile App Tests
+name: Mobile App Tests (CI Emulator)
 
 on:
   # push:
@@ -73,3 +73,12 @@ jobs:
           name: surefire-reports
           path: target/surefire-reports
           if-no-files-found: ignore
+
+      - name: Upload Extent report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: extent-report
+          path: target/extent-report
+          if-no-files-found: warn
+          retention-days: 14

@@ -256,3 +256,7 @@ Appium server output is written to `target/appium.log`. The framework starts its
 ## Author
 
 Senol Demir, [github.com/senoldemir](https://github.com/senoldemir)
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
