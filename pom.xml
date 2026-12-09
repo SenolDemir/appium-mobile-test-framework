@@ -63,10 +63,9 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
-                <!-- Runs testng.xml by default. Override with a platform-specific suite, e.g.:
-                     mvn test -DsuiteXmlFile=testng-android.xml
-                     mvn test -DsuiteXmlFile=testng-ios.xml
-                     mvn test -DsuiteXmlFile=testng-cloud.xml -->
+                <!-- Runs testng.xml (full regression) by default. Override the suite, e.g.:
+                mvn test -DsuiteXmlFile=testng-smoke.xml
+                mvn test -Psuite-smoke -->
                 <configuration>
                     <suiteXmlFiles>
                         <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>

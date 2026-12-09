@@ -44,7 +44,19 @@ The profile defaults to `android-emulator` unless overridden by `PROFILE` or `.e
 `mvn test -Dprofile=saucelabs-ios-simulator -Dtest=PurchaseJourneyTest`
 
 
-## Override a capability
+# ------------------ RUNNING TESTS WITH TESTNG GROUPS ------------------------
+
+# Full regression (default, uses testng.xml from <properties>)
+`mvn test -Dprofile=android-emulator`
+
+# Smoke only
+`mvn test -DsuiteXmlFile=testng-smoke.xml -Dprofile=android-emulator`
+`mvn test -DsuiteXmlFile=testng-smoke.xml -Dprofile=saucelabs-android-emulator`
+`mvn test -DsuiteXmlFile=testng-smoke.xml -Dprofile=ios-emulator`
+
+
+
+## ------------ Override a capability -------------------------------------------
 
 Overrides a capability that is already defined in the selected profile, without editing the profile file.
 `mvn test -Dprofile=android-emulator -Dcap.platformVersion=14`

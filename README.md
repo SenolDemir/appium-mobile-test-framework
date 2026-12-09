@@ -7,7 +7,7 @@
 [![Android](https://img.shields.io/badge/Android-Automation-3DDC84?logo=android&logoColor=white)](https://www.android.com/)
 [![iOS](https://img.shields.io/badge/iOS-Automation-000000?logo=apple&logoColor=white)](https://www.apple.com/ios/)
 ![SauceLabs](https://img.shields.io/badge/Sauce%20Labs-Cloud%20Testing-E2231A?logo=saucelabs&logoColor=white)
-[![Mobile Tests](https://github.com/senoldemir/appium-mobile-test-framework/actions/workflows/mobile-tests.yml/badge.svg)](https://github.com/senoldemir/appium-mobile-test-framework/actions/workflows/mobile-tests.yml)
+[![Mobile App Tests (CI Emulator)](https://github.com/SenolDemir/appium-mobile-test-framework/actions/workflows/ci-android-emulator-test.yml/badge.svg)](https://github.com/SenolDemir/appium-mobile-test-framework/actions/workflows/ci-android-emulator-test.yml)
 
 A config-driven mobile test automation framework built with **Appium 3**, **Java 21**, **TestNG** and the **Page Object Model**. One setting (`PROFILE`) switches the same tests between an Android emulator, a real device, an iOS simulator and cloud providers.
 
@@ -134,6 +134,23 @@ Set `DEMO_USERNAME` and `DEMO_PASSWORD` to a valid My Demo App account. Environm
 ## Running tests
 
 See [Maven Test Commands](commands.md) for common commands to run the full suite, select a profile, run a test class, or override a capability. Start the target emulator or simulator before running UI tests.
+
+### Test suites and groups
+
+Tests are organized with TestNG groups, `regression` (full coverage) and `smoke` (a fast subset), selected via two suite files:
+
+- `testng.xml` — full regression suite, runs every test class. This is the default (`<suiteXmlFile>` in `pom.xml`), used by `mvn test`.
+- `testng-smoke.xml` — runs only tests tagged with the `smoke` group across the `tests` package. Select it with `mvn test -DsuiteXmlFile=testng-smoke.xml`.
+
+Tag a `@Test` with `groups = {"smoke", "regression"}` to include it in both suites, or `groups = {"regression"}` to run it only in the full regression suite.
+
+| Class | Method | Groups |
+|---|---|---|
+| `LoginLogoutTest` | login | `smoke`, `regression` |
+| `LoginLogoutTest` | logout | `regression` |
+| `ProductCatalogTest` | openFirstProductDetails | `smoke`, `regression` |
+| `AddToCartTest` | addFirstProductToCartWithBlueColor | `regression` |
+| `PurchaseJourneyTest` | checkout flow | `smoke`, `regression` |
 
 `PurchaseJourneyTest` covers the checkout flow on Android and iOS. It uses the configured login credentials, a generated shipping address, and the demo card in `TestData`. The cart color is read from its visible label on iOS and from the center pixel of its visual swatch on Android.
 

@@ -7,7 +7,10 @@ import pages.ProductsPage;
 
 public class AddToCartTest extends BaseTest {
 
-    @Test
+    @Test(
+            groups = {"regression"},
+            description = "Add first product to cart with blue color"
+    )
     public void addFirstProductToCartWithBlueColor() {
         ProductsPage products = new ProductsPage(driver);
         Assert.assertTrue(products.isDisplayed(), "Products page not displayed");
