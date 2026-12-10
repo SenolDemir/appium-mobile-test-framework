@@ -1,4 +1,4 @@
-# Mobile App Test Framework (Appium + Java + TestNG)
+# Mobile App Test Framework
 
 [![Java 21](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
 [![Maven](https://img.shields.io/badge/Maven-3.9%2B-C71A36?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
@@ -81,6 +81,7 @@ Test -> BaseTest -> DriverFactory -> CapabilitiesFactory -> ConfigReader -> conf
     │       ├── ExtentManager.java          # reporting
     │       ├── ExtentTestManager.java       # reporting
     │       └── TestListener.java            # reporting
+    │  
     └── resources/config/
         ├── android-emulator.properties
         ├── android-emulator-ci.properties
@@ -122,7 +123,7 @@ Test -> BaseTest -> DriverFactory -> CapabilitiesFactory -> ConfigReader -> conf
 
 Appium MCP is for IDE-based app exploration; it is not needed to build or run the Maven tests. For MCP sessions, start an Appium server manually at `http://127.0.0.1:4723`, then use the capability presets in `src/test/resources/config/mcp-capabilities.json`. The presets include machine-specific values, such as the Android emulator UDID and absolute app paths, so adjust them for your device and checkout. The repository's `.github/copilot-instructions.md` contains additional project guidance for Copilot-assisted MCP exploration.
 
-### `.env` reference
+**`.env` reference**
 
 ```
 PROFILE=android-emulator
@@ -181,8 +182,6 @@ cap.autoGrantPermissions=true
 - `${NAME}` placeholders are filled from environment variables or `.env`, which keeps device ids and cloud credentials out of the repository.
 - `execution.mode=local` starts Appium from code. `execution.mode=cloud` skips it and uses `server.url` from the profile.
 
-### Sauce Labs profiles
-
 Sauce Labs profiles run the suite on Sauce Labs
 
 ```properties
@@ -215,8 +214,6 @@ Page objects follow the same pattern across the codebase (see `pages/ProductDeta
 - Explicit waits live in `pages/BasePage` (`click`, `getText`, `isVisible`, `getPresentAttribute`); page objects reuse these helpers instead of duplicating wait logic.
 - Where a locator needs extra context (e.g. the Android `UiScrollable` scroll-into-view workaround for the blue color swatch), the reasoning is documented with a short comment next to the locator.
 
----
-
 ## Test Data
 
 Shared, static test data lives in `utils/TestData.java`:
@@ -227,8 +224,6 @@ Shared, static test data lives in `utils/TestData.java`:
 Dynamic data uses JavaFaker instead of hardcoded values:
 
 - `utils/ShippingAddress.random()` generates a full name, street, city, state, zip code, and country with JavaFaker (`Locale.US`). Generate it once per test and reuse the same instance for both filling the shipping form and asserting the Review Order page, so the assertions match what was entered.
-
----
 
 ## Reporting
 
@@ -255,7 +250,7 @@ Appium server output is written to `target/appium.log`. The framework starts its
 
 ## Known issues
 
-### My Demo App crashes when tapping product 7 or later
+**My Demo App crashes when tapping product 7 or later**
 
 **Summary:** In the Sauce Labs My Demo App, the catalog opens normally and products 1 to 6 open their detail pages. Tapping the 7th product or any later one crashes the app.
 
@@ -298,5 +293,5 @@ This is primarily a personal portfolio project, but suggestions and PRs demonstr
 
 [MIT License](LICENSE)
 
----
+
 
