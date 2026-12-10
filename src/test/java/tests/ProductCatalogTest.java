@@ -9,7 +9,10 @@ import utils.ExtentTestManager;
 public class ProductCatalogTest extends BaseTest {
 
 
-    @Test(description = "Open first product from catalog", groups = {"smoke"})
+    @Test(
+            groups = {"smoke", "regression"},
+            description = "Open first product from catalog"
+    )
     public void openFirstProductDetails() {
 
         ProductsPage products = new ProductsPage(driver);

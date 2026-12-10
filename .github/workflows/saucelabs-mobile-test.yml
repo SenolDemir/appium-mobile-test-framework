@@ -37,17 +37,18 @@ jobs:
           APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
         run: mvn -B test -Dprofile=${{ matrix.profile }}
 
-      - name: Upload Appium log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: appium-log-${{ matrix.profile }}
-          path: target/appium.log
-          if-no-files-found: ignore
-
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: reports-${{ matrix.profile }}
           path: target/surefire-reports/
+
+      - name: Upload Extent report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: extent-report-${{ matrix.profile }}
+          path: target/extent-report/
+          if-no-files-found: warn
+          retention-days: 14

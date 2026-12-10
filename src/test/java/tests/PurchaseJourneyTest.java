@@ -19,7 +19,10 @@ import java.math.BigDecimal;
 
 public class PurchaseJourneyTest extends BaseTest {
 
-    @Test
+    @Test(
+            groups = {"smoke", "regression"},
+            description = "Purchase the first product"
+    )
     public void purchaseFirstProduct() {
         ShippingAddress address = ShippingAddress.random();
         ProductsPage products = new ProductsPage(driver);

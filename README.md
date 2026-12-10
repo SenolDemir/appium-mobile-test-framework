@@ -1,4 +1,4 @@
-# Appium Mobile Test Framework
+# Mobile App Test Framework (Appium + Java + TestNG)
 
 [![Java 21](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
 [![Maven](https://img.shields.io/badge/Maven-3.9%2B-C71A36?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
@@ -7,9 +7,9 @@
 [![Android](https://img.shields.io/badge/Android-Automation-3DDC84?logo=android&logoColor=white)](https://www.android.com/)
 [![iOS](https://img.shields.io/badge/iOS-Automation-000000?logo=apple&logoColor=white)](https://www.apple.com/ios/)
 ![SauceLabs](https://img.shields.io/badge/Sauce%20Labs-Cloud%20Testing-E2231A?logo=saucelabs&logoColor=white)
-[![Mobile Tests](https://github.com/senoldemir/appium-mobile-test-framework/actions/workflows/mobile-tests.yml/badge.svg)](https://github.com/senoldemir/appium-mobile-test-framework/actions/workflows/mobile-tests.yml)
+[![Mobile App Tests (CI Emulator)](https://github.com/SenolDemir/appium-mobile-test-framework/actions/workflows/ci-android-emulator-test.yml/badge.svg)](https://github.com/SenolDemir/appium-mobile-test-framework/actions/workflows/ci-android-emulator-test.yml)
 
-A config-driven mobile test automation framework built with **Appium 3**, **Java 21**, **TestNG** and the **Page Object Model**. One setting (`PROFILE`) switches the same tests between an Android emulator, a real device, an iOS simulator and, later, cloud providers.
+A config-driven mobile test automation framework built with **Appium 3**, **Java 21**, **TestNG** and the **Page Object Model**. One setting (`PROFILE`) switches the same tests between an Android emulator, a real device, an iOS simulator and cloud providers.
 
 The app under test is the [Sauce Labs My Demo App](https://github.com/saucelabs/my-demo-app-android).
 
@@ -22,10 +22,10 @@ The app under test is the [Sauce Labs My Demo App](https://github.com/saucelabs/
 | Config-driven capabilities (profiles) | Working |
 | Page Object Model (products, product details) | Working |
 | Android real device | Profile ready, needs `ANDROID_UDID` |
-| iOS simulator | Profile ready, not yet verified |
+| iOS simulator | Working|
 | Cart flow (`CartPage`) | Planned |
-| Sauce Labs | Working (Sauce Labs only, for now) |
-| GitHub Actions CI | Working (Sauce Labs only, for now) |
+| Sauce Labs | Working (Sauce Labs) |
+| GitHub Actions CI | Working|
 | Reporting and screenshots on failure (ExtentReports) | Working |
 
 ## Tech stack
@@ -34,9 +34,9 @@ The app under test is the [Sauce Labs My Demo App](https://github.com/saucelabs/
 - Appium Java client 10.1.1, Appium server 3 (UiAutomator2 / XCUITest)
 - TestNG 7.10
 - ExtentReports 5.1.2 for HTML reporting
-- dotenv-java for local settings
+- dotenv-java for managing local environment variables
 - IntelliJ IDEA, GitHub Copilot, and the optional Appium MCP development integration
-- GitHub Actions CI (Sauce Labs workflow verified; Android emulator CI workflow added, not yet verified)
+- GitHub Actions CI (Sauce Labs workflow, Android emulator CI workflow)
 
 Appium MCP is an optional IDE aid for exploring the app and generating tests. Its reusable Android and iOS capability presets are in `src/test/resources/config/mcp-capabilities.json`. Update the device identifiers and local app paths in that file to match your machine before using the presets. MCP is separate from the framework's Maven test execution, which uses the Appium Java client and profile properties.
 
@@ -71,10 +71,16 @@ Test -> BaseTest -> DriverFactory -> CapabilitiesFactory -> ConfigReader -> conf
 │   └── My Demo App.app/         # iOS simulator app
 └── src/test/
     ├── java/
-    │   ├── pages/               # BasePage, ProductsPage, ProductDetailsPage
+    │   ├── pages/               # BasePage, ProductsPage, ProductDetailsPage, etc.
     │   ├── tests/               # BaseTest and platform tests
-    │   └── utils/               # ConfigReader, CapabilitiesFactory, DriverFactory, AppiumServerManager,
-    │                             # ExtentManager, ExtentTestManager, TestListener (reporting)
+    │   └── utils/
+    │       ├── ConfigReader.java
+    │       ├── CapabilitiesFactory.java
+    │       ├── DriverFactory.java
+    │       ├── AppiumServerManager.java
+    │       ├── ExtentManager.java          # reporting
+    │       ├── ExtentTestManager.java       # reporting
+    │       └── TestListener.java            # reporting
     └── resources/config/
         ├── android-emulator.properties
         ├── android-emulator-ci.properties
@@ -135,9 +141,15 @@ Set `DEMO_USERNAME` and `DEMO_PASSWORD` to a valid My Demo App account. Environm
 
 See [Maven Test Commands](commands.md) for common commands to run the full suite, select a profile, run a test class, or override a capability. Start the target emulator or simulator before running UI tests.
 
-`PurchaseJourneyTest` covers the checkout flow on Android and iOS. It uses the configured login credentials, a generated shipping address, and the demo card in `TestData`. The cart color is read from its visible label on iOS and from the center pixel of its visual swatch on Android.
+### Test suites and groups
 
-In IntelliJ, use the green run arrow. It reads `PROFILE` from `.env`. Keep `-Dprofile=...` out of the run configuration's VM options unless you want it to override `.env`.
+Tests are organized with TestNG groups, `regression` (full coverage) and `smoke` (a fast subset), selected via two suite files:
+
+- `testng.xml` — full regression suite, runs every test class. This is the default (`<suiteXmlFile>` in `pom.xml`), used by `mvn test`.
+- `testng-smoke.xml` — runs only tests tagged with the `smoke` group across the `tests` package. Select it with `mvn test -DsuiteXmlFile=testng-smoke.xml`.
+
+Tag a `@Test` with `groups = {"smoke", "regression"}` to include it in both suites, or `groups = {"regression"}` to run it only in the full regression suite.
+
 
 ### Profile priority
 
@@ -169,9 +181,9 @@ cap.autoGrantPermissions=true
 - `${NAME}` placeholders are filled from environment variables or `.env`, which keeps device ids and cloud credentials out of the repository.
 - `execution.mode=local` starts Appium from code. `execution.mode=cloud` skips it and uses `server.url` from the profile.
 
-### Sauce Labs profile
+### Sauce Labs profiles
 
-`saucelabs-android-emulator` runs the suite on Sauce Labs instead of a local emulator:
+Sauce Labs profiles run the suite on Sauce Labs
 
 ```properties
 platform=android
@@ -193,31 +205,30 @@ sauce.name=MyDemoApp tests
 sauce.deviceOrientation=PORTRAIT
 ```
 
-- Every `sauce.*` key is grouped into the `sauce:options` W3C capability, so it never needs a Java change either.
-- `cap.app=storage:filename=...` expects the app to already be uploaded to Sauce Storage (via the Sauce API/UI) under that file name.
-- Set `SAUCE_USERNAME` and `SAUCE_ACCESS_KEY` in `.env` or as environment variables.
-- Run with `mvn test -Dprofile=saucelabs-android-emulator`.
-- `BaseTest` reports `sauce:job-result` (passed/failed) after each test when `execution.mode=cloud`, so the Sauce dashboard reflects the actual assertion result.
+## Locator Strategy
 
-`saucelabs-android-real` runs the same suite on a real Sauce Labs device (`Samsung Galaxy S23 FE`, Android 15) instead of an emulator. Run with `mvn test -Dprofile=saucelabs-android-real -Dtest=<TestClass>`. Real-device minutes are limited on the free tier, so prefer targeted test classes over the full suite on this profile.
+Page objects follow the same pattern across the codebase (see `pages/ProductDetailsPage.java`):
 
-## Writing a test
+- Locators are `private static final By ANDROID_*` / `IOS_*` fields, never exposed outside the page object.
+- The constructor picks the platform-specific locator once via `isAndroid()` and stores it in a `final By` field used by the page's methods.
+- Preferred locator types, in order: accessibility id / resource id, then UiAutomator2 (`AppiumBy.androidUIAutomator`) on Android or iOS class chain (`AppiumBy.iOSClassChain`) on iOS. XPath, `Thread.sleep`, and implicit waits are avoided.
+- Explicit waits live in `pages/BasePage` (`click`, `getText`, `isVisible`, `getPresentAttribute`); page objects reuse these helpers instead of duplicating wait logic.
+- Where a locator needs extra context (e.g. the Android `UiScrollable` scroll-into-view workaround for the blue color swatch), the reasoning is documented with a short comment next to the locator.
 
-```java
-public class AndroidTest extends BaseTest {
+---
 
-    @Test
-    public void openFirstProduct() {
-        ProductsPage products = new ProductsPage(driver);
-        Assert.assertTrue(products.isDisplayed(), "Products page not displayed");
+## Test Data
 
-        ProductDetailsPage details = products.openFirstProduct();
-        Assert.assertTrue(details.isDisplayed(), "Product details page not displayed");
-    }
-}
-```
+Shared, static test data lives in `utils/TestData.java`:
 
-Locators stay private inside page classes, and `BasePage` provides the explicit waits (`click`, `getText`, `isVisible`). If a locator breaks, it is fixed in one place.
+- `PRODUCT_NAME`, `PRODUCT_PRICE`, `PRODUCT_COLOUR`, `QUANTITY` — the product used by the purchase journey test.
+- `CARD` — demo card details from `CardDetails.demo()` (`utils/CardDetails.java`). Card numbers are never generated; this fixed demo value is reused everywhere a card is required.
+
+Dynamic data uses JavaFaker instead of hardcoded values:
+
+- `utils/ShippingAddress.random()` generates a full name, street, city, state, zip code, and country with JavaFaker (`Locale.US`). Generate it once per test and reuse the same instance for both filling the shipping form and asserting the Review Order page, so the assertions match what was entered.
+
+---
 
 ## Reporting
 
@@ -242,17 +253,50 @@ Every run produces an ExtentReports HTML report, independent of the Surefire out
 
 Appium server output is written to `target/appium.log`. The framework starts its server at warning level to avoid logging credential-bearing requests; separately managed Appium servers should also be configured not to log those requests. The iOS login/logout locators have not yet been verified on a simulator.
 
+## Known issues
+
+### My Demo App crashes when tapping product 7 or later
+
+**Summary:** In the Sauce Labs My Demo App, the catalog opens normally and products 1 to 6 open their detail pages. Tapping the 7th product or any later one crashes the app.
+
+**Environment**
+
+- App: `mda-2.3.0-27.apk` (an older version behaves the same way)
+- Emulator: Android 15 (API 35), Google APIs, arm64-v8a
+- Reproduces with a manual tap, so Appium and this framework are not involved
+
+**Error** (from `adb logcat`)
+
+```
+java.lang.ArrayIndexOutOfBoundsException: length=6; index=21
+  at ProductCatalogFragment.lambda$setAdapter$0 (ProductCatalogFragment.java:156)
+  at ProductsAdapter$1.onClick (ProductsAdapter.java:57)
+```
+
+**Analysis:** The click handler reads a 6-element array (matching the 6 products in the store) with an index well outside its bounds. The catalog appears to show more than 6 rows, and the handler does not cope with them. The cause has not been confirmed yet.
+
+**Impact on this project:** None for the current tests. `ProductsPage.openFirstProduct()` taps the first product, which works. New tests should stay within the first 6 products (`instance(0)` to `instance(5)`).
+
 ## Roadmap
 
-- [ ] `CartPage` and an add-to-cart flow with cross-screen assertions
-- [x] Screenshot on failure (TestNG listener)
-- [x] Reporting (ExtentReports)
-- [ ] Wire `testng-android.xml`, `testng-ios.xml` and `testng-cloud.xml` into Surefire
-- [x] Sauce Labs profiles
-- [ ] iOS page object locators
-- [x] GitHub Actions workflow with a profile matrix (Sauce Labs); Android emulator CI workflow added, not yet verified
-- [ ] Parallel execution
+- [ ] Sharded CI runs: split test classes across Sauce Labs matrix jobs. In-JVM TestNG parallelism
+- [ ] `CartPage` and an add-to-cart flow with cross-screen assertions (Cart flow)
+- [ ] Publishing report on Github Pages (currenty used) or any other provider.
 
-## Author
 
-Senol Demir, [github.com/senoldemir](https://github.com/senoldemir)
+---
+
+## Contributing
+
+This is primarily a personal portfolio project, but suggestions and PRs demonstrating alternative testing approaches are welcome.
+
+- Follow the coding standards in [.github/copilot-instructions.md](.github/copilot-instructions.md)
+- Make sure to update or add tests as appropriate
+
+---
+## License
+
+[MIT License](LICENSE)
+
+---
+

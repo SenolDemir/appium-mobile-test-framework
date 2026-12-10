@@ -9,7 +9,10 @@ import utils.ConfigReader;
 
 public class LoginLogoutTest extends BaseTest {
 
-    @Test
+    @Test(
+            groups = {"smoke", "regression"},
+            description = "Login with valid credentials"
+    )
     public void login() {
         String username = ConfigReader.get("login.username");
         String password = ConfigReader.get("login.password");
@@ -36,7 +39,11 @@ public class LoginLogoutTest extends BaseTest {
         Assert.assertTrue(menu.isLogoutDisplayed(), "Logout menu item not displayed after login");
     }
 
-    @Test(dependsOnMethods = "login")
+    @Test(
+            groups = {"regression"},
+            dependsOnMethods = "login",
+            description = "Logout with valid credentials"
+    )
     public void logout() {
 
         // open the menu
