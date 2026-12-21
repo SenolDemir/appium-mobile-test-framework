@@ -1,4 +1,4 @@
-# Mobile App Test Framework
+# Mobile App Test Framework (Appium, Java, TestNG)
 
 [![Java 21](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
 [![Maven](https://img.shields.io/badge/Maven-3.9%2B-C71A36?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
@@ -62,8 +62,8 @@ Test -> BaseTest -> DriverFactory -> CapabilitiesFactory -> ConfigReader -> conf
 ├── .github/
 │   ├── copilot-instructions.md   # Repository-specific guidance for GitHub Copilot
 │   └── workflows/
-│       ├── android-emulator-test.yml  # CI on a GitHub Actions Android emulator
-│       └── saucelabs-mobile-test.yml  # CI on Sauce Labs devices (profile matrix)
+│       ├── ci-android-emulator-test.yml  # CI on a GitHub Actions Android emulator
+│       └── saucelabs-mobile-test.yml     # CI on Sauce Labs devices (profile matrix)
 ├── .env.example                 # Template for local settings
 ├── apps/
 │   ├── mda-2.3.0-27.apk         # Android app
@@ -233,6 +233,17 @@ Every run produces an ExtentReports HTML report, independent of the Surefire out
 - Each test entry logs the profile, device, platform version, automation engine and Appium session ID.
 - On failure, `TestListener` attaches a screenshot (captured from the driver as base64) to the report in addition to the exception details.
 - Default TestNG/Surefire reports (`target/surefire-reports/`) and `target/appium.log` are still produced alongside the Extent report.
+
+## Continuous Integration (CI)
+
+Two GitHub Actions workflows live in `.github/workflows/`. Both are currently manual (`workflow_dispatch`); the `push`/`pull_request` triggers are commented out until the suite is stable enough to gate merges.
+
+| Workflow | Trigger | What it runs | Required secrets |
+|---|---|---|---|
+| `ci-android-emulator-test.yml` | Manual | Boots an Android emulator (`reactivecircus/android-emulator-runner`, API 35) and runs `mvn test -Dprofile=android-emulator-ci` | `APP_USER_NAME`, `APP_PASSWORD` |
+| `saucelabs-mobile-test.yml` | Manual | Matrix job running `mvn test -Dprofile=<profile>` against `saucelabs-android-emulator` and `saucelabs-android-real` (sequential, `max-parallel: 1`) | `SAUCE_USERNAME`, `SAUCE_ACCESS_KEY`, `APP_USER_NAME`, `APP_PASSWORD` |
+
+Both workflows set up JDK 21 via `actions/setup-java` and upload `target/surefire-reports` and `target/extent-report` as build artifacts on every run (pass or fail); the emulator workflow also uploads `target/appium.log`. Configure the secrets above under the repository's **Settings → Secrets and variables → Actions** before running either workflow.
 
 ## Troubleshooting
 
